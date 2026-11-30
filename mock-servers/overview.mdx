@@ -4,10 +4,6 @@ sidebarTitle: "Overview"
 description: "Introduction to Mock Servers in Bruno, usecase and features overview."
 ---
 
-<Warning>
-  Mock Servers are in **Beta**. They are on by default and appear in the sidebar. To hide them, turn off **Mock Server** under **Preferences → Beta**.
-</Warning>
-
 
 
 Bruno can run a **mock HTTP server on your machine**, backed by a collection’s saved response examples or by an OpenAPI spec. Point any client at `http://localhost:<port>` and Bruno returns the status, headers, and body your team already defined - no cloud host, no terminal required.
@@ -27,10 +23,10 @@ Frontend and integration teams often need a stable API before the real backend i
 |------|------------|
 | **Sidebar** | A **Mock Servers** section listing each instance, with Rename, Clone, and Delete |
 | **Sources** | Link a mock to a **collection**, an **API spec**, or leave it **manual** |
-| **Sync / Generate** | **Sync from examples** (collection) or **Generate from spec** (OpenAPI) |
+| **Sync** | **Sync with Examples** (collection) or **Sync with Spec** (OpenAPI) |
 | **Dashboard** | Full-screen tab with **Responses**, **Routes**, and **Request Log** |
 | **Runtime** | Start / Stop, auto or pinned port, **Copy URL**, optional **global delay** |
-| **Matching** | Method + path (with `:param` paths), plus optional **rules** on headers, query, or body |
+| **Matching** | Method + path (with `:param` paths), plus optional **rules** on headers, query, body, or path parameters |
 
 ## How it fits Bruno
 

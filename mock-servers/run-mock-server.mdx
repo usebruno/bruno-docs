@@ -37,8 +37,7 @@ The **Responses** tab is where you manage, generate, and sync your mock response
 The toolbar at the top provides **New Mock Response** and also surfaces context-aware buttons depending on how the mock is linked:
 - **New Mock Response** creates a new mock response with a default method, path
 - **Sync with Examples** is shown for collection-linked mocks, syncing responses to the latest examples.
-- **Generate from API Spec** appears for API-spec mocks without any added responses, bulk-generating responses from the spec.
-- **Sync with Spec** is shown for API-spec mock servers that already have mock responses. Clicking it re-imports the API spec and overwrites existing responses that still match the spec (method and path), while preserving any custom responses you’ve added or changed.
+- **Sync with Spec** is shown for API-spec mock servers. Clicking it re-imports the API spec, overwrites existing responses that still match the spec (method and path), and adds responses for new endpoints. Custom responses without a matching endpoint are kept.
 
 ![mock-server-dashboard-responses](/images/screenshots/v4/mock-severs/mock-server-dashboard-response.webp)
 
@@ -59,7 +58,7 @@ Each mock response is presented as a first-class object with:
 
 #### Rules
 
-Rules are optional conditions that select one response over another for the same method + path. You can add rules for headers, query parameters and body fields with respect to the target.
+Rules are optional conditions that select one response over another for the same method + path. You can add rules for headers, query parameters, body fields and path parameters with respect to the target.
 
 <Info>
 You can use **Match** switcher between **All rules AND** and **Any rule OR** to match the request against all rules or any rule. Default is **All rules AND**.
@@ -69,9 +68,9 @@ You can use **Match** switcher between **All rules AND** and **Any rule OR** to 
 
 | Field      | Explanation                                                                                                                             |
 |------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| **Target**   | Specifies which part of the request to match, such as a header, query parameter, or body field.                                       |
+| **Target**   | Specifies which part of the request to match: **Header**, **Query**, **Body**, or **Path**. **Path** matches a named segment of a parameterized route, such as `id` in `/pets/:id`. |
 | **Key**      | The exact field or name you want checked like a specific header, query parameter, or property in the body.                            |
-| **Operator** | Defines the comparison condition to use, e.g., equals, not equals, contains, or matches.                                              |
+| **Operator** | Defines the comparison condition to use. Rules support the same operators as [assertions](/testing/tests/assertions), such as `equals`, `notEquals`, `contains`, `matches`, `gt`, `between`, and `isEmpty`, plus `isNotNull`. Operators that take no value, such as `isEmpty`, disable the **Value** field. |
 | **Value**    | The value to match against the chosen target field.                                                                                   |
 
 ![mock-server-request-logs](/images/screenshots/v4/mock-severs/mock-sever-request-dashboard.webp)
