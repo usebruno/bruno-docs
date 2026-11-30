@@ -16,6 +16,10 @@ bru run [files or folders...] [options]
 
 Run the command from the collection root, the folder that contains `opencollection.yml` or `bruno.json`. File and folder paths are relative to that folder. To print the options for your installed version, run `bru run -h`.
 
+<Note>
+  `bru run` skips gRPC and WebSocket requests, the same way the Collection Runner in the app does. Skipped requests don't appear in the results or reports, and they aren't counted as failures. After the summary, the CLI prints `Ignored <count> requests. WebSocket and gRPC requests are not supported in CLI`. Calls to `bru.runRequest()` that target a gRPC or WebSocket request are skipped too.
+</Note>
+
 <Warning>
   **v3.0.0 Breaking Change** Starting from Bruno CLI v3.0.0, the default runtime
   mode is **Safe Mode**. If your collection requires Developer Mode features
