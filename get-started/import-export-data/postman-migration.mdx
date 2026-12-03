@@ -2,7 +2,15 @@
 title: "Migrating from Postman"
 ---
 
-Bruno makes migrating from Postman easy. All you need to do is export your collections and environments and import them to Bruno.
+Bruno makes migrating from Postman easy. All you need to do is export your collections and environments and import them to Bruno, either in the app or from the command line.
+
+There are three ways to migrate, depending on how much you are moving:
+
+| Approach | Best for | Where |
+| --- | --- | --- |
+| [Import a single collection](#collection-export) | One or a few collections | Bruno app |
+| [Import a Postman data dump](#export-data-dump) | Everything in a Postman account at once | Bruno app ([Ultimate Edition](https://www.usebruno.com/pricing)) |
+| [Programmatic migration with the CLI](#programmatic-migration-with-the-cli) | Many collections, scripted or automated rollouts across teams | Bruno CLI |
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -60,6 +68,56 @@ To [export a data dump <strong><sup>↗</sup></strong>](https://learning.postman
 </Info>
 
 If your Postman account has grown large or disorganized, the [Postman Export Organizer](/get-started/import-export-data/postman-export-organizer) can group your data dump by workspace, flag duplicates, and produce a ZIP ready for bulk import.
+
+## Programmatic Migration with the CLI
+
+<Info>
+  `bru import postman` requires **Bruno CLI 4.4.0** or higher. Install it with `npm install -g @usebruno/cli`.
+</Info>
+
+The app-based imports above work well for one person moving their own collections. When you are rolling Bruno out across an organization, you usually need something repeatable: convert many collections at once, run the migration from a script or CI job, and commit the result to Git so teams pick it up from there. The Bruno CLI covers that case without opening the app.
+
+Each Postman collection export becomes a Bruno collection on disk, ready to commit and open in the app:
+
+```bash copy
+bru import postman \
+  --source my-api.postman_collection.json \
+  --output ./collections/my-api
+```
+
+### Include environments
+
+Pass `--env` once per Postman environment export. Each one is converted and added to the collection's environments:
+
+```bash copy
+bru import postman \
+  --source my-api.postman_collection.json \
+  --output ./collections/my-api \
+  --env staging.postman_environment.json \
+  --env prod.postman_environment.json
+```
+
+### Convert every export in a folder
+
+Export your collections from Postman into one directory, then loop over them:
+
+```bash copy
+for f in ./postman-exports/*.postman_collection.json; do
+  name=$(basename "$f" .postman_collection.json)
+  bru import postman -s "$f" -o "./collections/$name"
+done
+```
+
+The CLI prints one line per converter warning. If any collection hits an error, the command exits non-zero, which makes it safe to run in CI.
+
+### What the CLI does and does not do
+
+- Scripts are translated from `pm.*` to `bru.*` the same way the app does it. Add `--preserve-scripts` to keep them verbatim. See [Scripts Translator](/get-started/import-export-data/script-translator).
+- Collections are written as [OpenCollection YAML](/opencollection-yaml/overview).
+- npm packages referenced by scripts are reported in the console rather than installed. Open the collection in Bruno to use the **Install packages** prompt described below.
+- Postman data dump ZIPs are not supported by the CLI. Import those in the app using the [Export Data Dump](#export-data-dump) flow, or split the dump into individual collection files first with the [Postman Export Organizer](/get-started/import-export-data/postman-export-organizer).
+
+For the full flag reference and a GitHub Actions example, see [bru import](/bru-cli/import/overview#importing-postman-collections).
 
 ## npm packages used by Postman scripts
 
