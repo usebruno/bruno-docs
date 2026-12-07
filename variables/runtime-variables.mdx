@@ -43,10 +43,14 @@ req.setHeader("Authorization", `Bearer ${token}`);
 
 ### Viewing Runtime Variables
 
-1. Click on the **(...)** icon in the top-right of the corner.
-2. Select **Variables (eye-icon)** from the dropdown.
+Click the **Variables** icon in the top-right of the collection header to open the Variables panel on the right side of the app. Click it again, or close the panel, to hide it.
 
-It will open the variables tab with a table with all the runtime and environment variables.
+The panel has two views:
+
+- **Used in request**: the variables the active request references, grouped by scope. This view appears only when a request is open.
+- **All variables**: every variable available to the request or collection, grouped by scope (for example **Runtime Variable**, **Request Variable**, **Folder Variable**, **Collection Environment**, **Collection Variable** and **Global Environment**).
+
+From the panel you can edit a value, define a variable that is referenced but not yet defined, copy or clear a value, and reveal secret values.
 
 <Callout emoji="">
   The request must be executed before you can view the runtime variables.
@@ -60,7 +64,7 @@ Consider the following script inside Bruno, which creates a runtime variable. Ne
 bru.setVar("data", { name: "usebruno", id: 101 });
 ```
 
-Once the request is executed, the runtime variable is available in the variables view:
+Once the request is executed, the runtime variable is available in the Variables panel:
 
 ![Runtime variables table with nested JSON values](/images/screenshots/v4/chores/runtime-var.webp)
 
@@ -68,7 +72,7 @@ The variables table matches the requests and environments tables.
 
 #### Expand and collapse nested values
 
-Objects and arrays expand in place. Bruno keeps that expand/collapse state for the session, keyed by variable path. 
+Objects and arrays expand and collapse in place. Bruno keeps that expand/collapse state for the session, keyed by variable path. To see a large object in full, hover the row and click **Expand**, then click **Back** to return to the list.
 
 #### Copy a value
 
