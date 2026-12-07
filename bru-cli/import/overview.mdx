@@ -30,7 +30,7 @@ For the full reference of every flag used below, see [Options](/bru-cli/import/o
 
 Import a Postman Collection v2.1 JSON export into an [OpenCollection YAML](/opencollection-yaml/overview) directory Bruno can open and `bru run` can execute.
 
-From Bruno CLI 4.5.0, you can also import Postman Collection Format v3 JSON, the format the Postman CLI produces (for example with `postman collection get <id> --json`). Bruno detects the format automatically. In a v3 collection, only folders and HTTP requests are imported. Other item types are skipped and reported as errors, so the command exits non-zero.
+From Bruno CLI 4.5.0, you can also import Postman Collection Format v3 JSON, the format the Postman CLI produces (for example with `postman collection get <id> --json`). Bruno detects the format automatically. From a v3 collection, Bruno imports folders and HTTP, GraphQL and gRPC requests. Other item types are skipped and reported as errors, so the command exits non-zero.
 
 ```bash copy
 bru import postman \
