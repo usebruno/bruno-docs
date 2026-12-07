@@ -69,6 +69,19 @@ The `--secrets-env-file` flag is used together with `--env` when your environmen
 bru run collection/ --env Production --secrets-env-file ./secrets.env
 ```
 
+### HTTP version options
+
+| Option                    | Details                                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `--http-version [string]` | HTTP version for requests: `http1`, `http2` (forced), or `auto` (negotiate HTTP/2 through ALPN, fall back to HTTP/1.1) |
+| `--http2`                 | Shorthand for `--http-version http2`                                                                            |
+
+When neither flag is set, the CLI uses the HTTP version set in the collection's HTTP settings, and falls back to HTTP/1.1. `--http2` takes precedence over `--http-version`.
+
+```bash
+bru run folder --http-version auto
+```
+
 ### SSL & Security options
 
 | Option                 | Details                                                                                            |

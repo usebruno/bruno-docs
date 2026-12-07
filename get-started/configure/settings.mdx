@@ -16,6 +16,24 @@ Bruno store all your collections at `/users/your-username/documents/bruno` by de
 
 ![settings](/images/screenshots/v4/preferences/settings.webp)
 
+**Max Preview Size (in MB)** sets the largest response Bruno previews in the response pane. The default is 10 MB. For larger responses, Bruno shows a warning instead of the preview, and you can download the response to a file.
+
+### HTTP version
+
+<Note>
+  HTTP/2 support is available in Bruno **4.5.0** or higher as a Beta feature.
+</Note>
+
+**HTTP Version** in the **Requests** group of the General tab controls which HTTP version Bruno uses to send requests:
+
+- **Auto** (default): Bruno negotiates HTTP/2 with the server through ALPN and falls back to HTTP/1.1 when the server does not support it.
+- **HTTP/1.1**: Bruno always sends requests over HTTP/1.1.
+- **HTTP/2**: Bruno always sends requests over HTTP/2, including cleartext HTTP/2 (h2c) for `http://` URLs.
+
+To override it for one collection, open the collection settings, go to the **Settings** tab, and select **HTTP** under **Protocols**. Choose **Inherit** to use the app setting, or pick **Auto**, **HTTP/1.1** or **HTTP/2**, then click **Save**.
+
+The [Bruno CLI](/bru-cli/run/options#http-version-options) reads the collection setting too, and you can override it per run with `--http-version` or `--http2`.
+
 ## Themes
 
 Bruno offers a variety of themes to personalize your workspace. You can choose from different color schemes to match your preference and enhance your visual experience while working with APIs.
