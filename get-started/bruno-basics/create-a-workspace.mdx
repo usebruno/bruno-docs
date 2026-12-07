@@ -24,7 +24,7 @@ Bruno supports two types of workspaces:
 
 ### Default Workspace
 
-The Default Workspace is automatically created when you first launch Bruno. It is stored in Bruno's application data folder and serves as your starting point. This workspace cannot be closed or deleted.
+The Default Workspace is automatically created when you first launch Bruno. It is stored in Bruno's application data folder and serves as your starting point. This workspace cannot be removed or deleted.
 
 ### Custom Workspaces
 
@@ -104,16 +104,26 @@ To access workspace management options:
 From the Manage Workspace screen, you can:
 
 - **Open** - Switch to a different workspace
-- **Show in folder** - Open the workspace location in your file explorer
-- **Rename** - Change the workspace name (available from the workspace home screen)
-- **Close** - Remove the workspace from Bruno (files remain on disk)
+- **Reveal in Finder** (**Reveal in File Explorer** on Windows, **Reveal in File Manager** on Linux) - Open the workspace location in your file explorer
+- From the **three-dot menu**: **Open in Terminal**, **Rename**, or **Remove** the workspace from Bruno (files remain on disk)
+
+### Workspace actions menu
+
+When a custom workspace is active, the header above your tabs shows the workspace name and a **More actions** button (three dots). Select the workspace (not a collection) in the header switcher to see it. The menu contains:
+
+- **Workspace Overview** - Open the workspace overview tab
+- **Rename** - Change the workspace name
+- **Reveal in Finder** (**Reveal in File Explorer** on Windows, **Reveal in File Manager** on Linux) - Open the workspace folder
+- **Open in Terminal** - Open a terminal at the workspace folder
+- **Export** - Export the workspace
+- **Remove** - Remove the workspace from Bruno and keep its files
+- **Delete** - Move the workspace folder to the trash
 
 ### Renaming a Workspace
 
 1. Open the workspace you want to rename
-2. Click on the **workspace home icon** (or navigate to the workspace overview)
-3. Click the **menu icon** (three dots) next to the workspace name
-4. Select **Rename** and enter the new name
+2. Click the **More actions** button (three dots) in the workspace header
+3. Select **Rename** and enter the new name
 
 ## Opening Workspaces
 
@@ -200,17 +210,32 @@ collections:
   If the collection has unsaved changes, Bruno shows a confirmation dialog. You can **Save All and Move**, **Discard All and Move**, or save individual unsaved requests before continuing.
 </Warning>
 
-## Closing a Workspace
+## Removing a Workspace
 
-To close a workspace (remove it from Bruno without deleting files):
+To remove a workspace from Bruno without deleting its files:
 
-1. Open the workspace you want to close
-2. Navigate to the workspace overview
-3. Click the **menu icon** and select **Close**
+1. Open the workspace you want to remove
+2. Click the **More actions** button (three dots) in the workspace header
+3. Select **Remove**, then click **Remove** in the confirmation dialog
 
 <Info>
-  Closing a workspace only removes it from Bruno's workspace list. The files remain on your filesystem and can be re-opened at any time.
+  Removing a workspace only takes it out of Bruno's workspace list. The files remain on your filesystem and can be re-opened at any time.
 </Info>
+
+## Deleting a Workspace
+
+Deleting a workspace removes it from Bruno and moves its folder to the trash.
+
+1. Open the workspace you want to delete
+2. Click the **More actions** button (three dots) in the workspace header
+3. Select **Delete**
+4. Type `delete` in the confirmation field and click **Delete**
+
+<Warning>
+  Bruno moves the whole workspace folder to the trash, including every file in it and any collections stored inside it. Collections stored outside the workspace folder are not affected.
+</Warning>
+
+You can't delete the Default Workspace. If another open workspace is stored inside the folder, Bruno asks you to remove that workspace first.
 
 ## Next Steps
 
