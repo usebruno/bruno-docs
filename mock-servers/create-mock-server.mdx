@@ -24,7 +24,7 @@ Every [saved example](/send-requests/res-data-cookies/response-examples) becomes
 
 ## Create from an OpenAPI spec
 
-Use this path when you have an API spec in the workspace. Turn on [API Spec](/open-api/createOAS#viewing-existing-oas-files) under **Preferences** → **Features** if it is not already enabled.
+Use this path when you have an OpenAPI or Swagger file. The spec can be in the workspace or anywhere on disk. Turn on [API Spec](/open-api/createOAS#viewing-existing-oas-files) under **Preferences** → **Features** if it is not already enabled.
 
 1. Load the spec under **API Specs** in the sidebar (if it is not already there).
 2. Create the mock server in either way:
@@ -32,7 +32,9 @@ Use this path when you have an API spec in the workspace. Turn on [API Spec](/op
 
    ![API Spec sidebar menu with Create Mock Server](/images/screenshots/v4/mock-severs/api-spec-context-menu.webp)
 
-   - Or click **+** next to **Mock Servers**, set **Source** to **API Spec**, and pick the spec.
+   - Or click **+** next to **Mock Servers**, set **Source** to **API Spec**, and pick the spec from the dropdown. To use a file that is not in the workspace, click **Browse** next to the dropdown and select a `.yaml`, `.yml`, or `.json` file. If the workspace has no specs, the field shows **Choose an API spec file…** instead.
+
+   A browsed spec is not added to the workspace. The mock server stores only the path to the file. If you later move or delete the file, **Sync with Spec** reports that the file does not exist at the stored path.
 
    ![Create mock server linked to an API spec](/images/screenshots/v4/mock-severs/tutorial-openapi-create-mock.webp)
 
@@ -80,51 +82,61 @@ Sample `mock-server.yml` file:
 
 <CodeBlock language="yaml" filename="mock-server.yml">
 {`
+mockserver: 2.0.0
+
 info:
   name: mock-server #mock server name
   type: mock
-
-mock:
+config:
   port: 4000
   source:
-    type: collection
+    type: opencollection
     path: <collection-path> #absolute path to the collection
 
 routes:
-  - name: echo-example (mock) #mock response name
-    description: Echo endpoint with sample json body
-    request:
-      method: POST
-      url: /
-      body:
-        type: json
-        data: |-
-          {
-            "title":"usebruno",
-            "msg":"The most loving API client for Developers"
-          }
-    response: 
-      status: 200
-      statusText: OK
-      headers:
-        - name: bearer
-          value: secret123
-      body:
-        type: json
-        data: '{"title":"usebruno"}'
-    rules: #optional rules to match the request
-      operator: AND
+  - info:
+      name: echo-example (mock) #mock response name
+      description: Echo endpoint with sample json body
+      type: http
+    http:
+      request:
+        method: POST
+        url: /
+        body:
+          type: json
+          data: |-
+            {
+              "title":"usebruno",
+              "msg":"The most loving API client for Developers"
+            }
+      response:
+        status: 200
+        statusText: OK
+        headers:
+          - name: bearer
+            value: secret123
+        body:
+          type: json
+          data: '{"title":"usebruno"}'
+    match: #optional rules to match the request
+      operation: all
       conditions:
-        - target: body
+        - source: body
           key: title
           operator: equals
           value: usebruno
-    copiedFrom:
+    origin:
+      type: opencollection
+      request: <request-path> #absolute path to the request
       example: echo-example
-      requestPath: <request-path> #absolute path to the request example
-
 `}
 </CodeBlock>
+
+For a mock server linked to an OpenAPI spec, `config.source` uses `type: openapi` and the `path` to the spec file. A standalone mock server has no `source`.
+
+<Note>
+Mock server files created before Bruno 4.5.0 use an older format. Bruno still reads them, and converts a file to the format above the first time you save a change to that mock server. Before converting, Bruno backs up the original file to `mocks/.backup/<mock-server-name>.v1.yml` and adds a `.gitignore` to that folder so the backup is not committed.
+</Note>
 
 ## Next steps
 
