@@ -19,8 +19,8 @@ A collection in Bruno is a structured group of API requests, tests, and related 
 
 ## How to Create a Collection
 
-1. Open Bruno and navigate to the **home screen**
-2. Click on the `+` button and select **Create Collection** from the dropdown.
+1. Open Bruno.
+2. Click the `+` (**New collection**) button in the sidebar's Collections header.
 
 ![Create collection](/images/screenshots/get-started/bruno-basics/create-collection/create-collection.webp)
 
@@ -41,23 +41,23 @@ A collection in Bruno is a structured group of API requests, tests, and related 
 
 6. Click **Create**
 
-After you create a collection, use the `+` menu for related actions:
-
-- **Create a Collection** - Creates a new collection in the current workspace.
-- **Open Collection** - Opens one or more existing Bruno collections from a folder on disk.
-- **Import Collection** - Imports a collection from other tools (Postman, GitHub Import, Insomnia, etc.).
-
-
 ### How to open one or more collections
 
-1. Open Bruno and click the `+` button in the left-top corner sidebar 
-2. Select **Open Collection**.
-3. Choose a folder on your filesystem.
-4. Bruno scans nested folders for Bruno collections (folders that contain `opencollection.yml` or `bruno.json`).
-5. In the open collection modal, review the collections found.
-6. Select one or more collections, then click **Open**.
+Bruno opens existing collections from the **Open collection** modal. To open it, click the **Open or import collection** (folder) icon next to `+` in the sidebar's Collections header. The modal opens on the page you used last. The modal has these pages:
 
-Bruno adds the selected collections to your workspace. You do not need to open each nested collection separately.
+- **Recents**: Collections you recently closed or opened.
+- **Choose folder**: Collections from any folder you pick or drop on the page.
+- **Import file or URL**: Collections from other tools and export files. See [Importing Collections](/get-started/import-export-data/import-collections).
+- **My computer**: Collections Bruno finds in its search locations, such as the default collection folder and workspace folders.
+
+To open collections from a folder on disk:
+
+1. Select **Choose folder**, or press `⌘ Shift O` on macOS or `Ctrl Shift O` on Windows and Linux.
+2. Pick a folder on your filesystem, or drop one or more folders on the page.
+3. Bruno scans nested folders for Bruno collections (folders that contain `opencollection.yml` or `bruno.json`) and lists the collections it finds.
+4. Click **Open** on a collection, or select several collections and click the button at the bottom of the list, such as **Open 2 collections**.
+
+Bruno adds the selected collections to your workspace. You do not need to open each nested collection separately. Collections that are already open show a **Switch** button instead of **Open**.
 
 The flow matches how Bruno opens collections after a [Git clone](/git-providers/github#access-and-import-public-repositories): scan the folder, list Bruno collections found inside, then select one or more to open.
 
@@ -65,7 +65,13 @@ The flow matches how Bruno opens collections after a [Git clone](/git-providers/
   Opening a parent folder that contains multiple collections is useful for monorepos and shared team directories. Select every collection you need in the modal, then open them together.
 </Info>
 
+### Find collections on your computer
 
+The **My computer** page lists collections from the default collection folder and your workspace folders. To search other folders, click **Manage locations** and add them to **Search locations**. You can also turn on **Search my whole computer** for a best-effort search of every folder. Click the **Rescan locations** icon in the page header to search again.
+
+<Note>
+  Bruno skips system and hidden folders, dependency caches, network drives and cloud folders like iCloud Drive, OneDrive and Dropbox.
+</Note>
 
 ## Close or delete a collection
 

@@ -2,25 +2,21 @@ Bruno supports importing collections from multiple tools and formats, making it 
 
 ## How to Access Import Collection
 
-You can import collections in two ways:
+Bruno imports collections from the **Import** page of the **Open collection** modal. To open it, do one of the following:
 
-**Option 1: From Home Screen**
+- Click the **Open or import collection** (folder) icon next to **+** in the sidebar's Collections header, then select **Import file or URL**. The modal opens on the page you used last.
+- Press `⌘ O` on macOS or `Ctrl O` on Windows and Linux to open the Import page directly.
 
-![Import from home screen](/images/screenshots/get-started/import-export/import_collection/home-screen.webp)
+On the Import page, you can:
 
-Click **Import Collection** on the Bruno home screen.
+- Paste a URL or raw JSON/YAML into the text field and press `Enter`.
+- Drop one or more files anywhere in the modal, or click **select files** to browse.
 
-**Option 2: From the + menu**
+The Import page accepts Postman, Insomnia, OpenAPI, WSDL, OpenCollection and Bruno files. Bruno detects the format, then opens the **Import Collection** dialog where you name the collection, choose its location and click **Import**.
 
-![Import from options menu](/images/screenshots/get-started/import-export/import_collection/import_collection_main_menu.webp)
-
-Click the **+** button in the top-left corner and select **Import Collection**.
-
-**Import Options Dialog**
-
-![Import options](/images/screenshots/get-started/import-export/import_collection/import-modal.webp)
-
-Once the import dialog opens, you'll see all available import formats. Select the one that matches your source.
+<Note>
+  Importing a Bruno collection `.zip` from a URL is not supported. Download the file and drop it on the Import page instead.
+</Note>
 
 <Note>
   You can also import collections from GitHub directly with in App. See [GitHub Provider](/git-providers/github) for more details.
@@ -37,8 +33,8 @@ Once the import dialog opens, you'll see all available import formats. Select th
 **Steps:**
 
 1. Open Bruno
-2. Click the **+** button in the top-left corner and select **Import Collection**.
-3. Browse and select your Bruno collection folder
+2. Press `⌘ O` (macOS) or `Ctrl O` (Windows/Linux) to open the Import page.
+3. Drop your Bruno collection file, or click **select files** to browse
 4. Click **Import**
 
 Your collection with all requests, folders, and configurations will be imported.
@@ -58,8 +54,8 @@ Your collection with all requests, folders, and configurations will be imported.
    - Save the `.json` file
 2. **Import to Bruno:**
    - Open Bruno
-   - Click the **+** button in the top-left corner and select **Import Collection**.
-   - Drag and drop your exported `.json` file, or click to browse
+   - Press `⌘ O` (macOS) or `Ctrl O` (Windows/Linux) to open the Import page.
+   - Drag and drop your exported `.json` file, or click **select files** to browse
    - Click **Import**
 
 **Learn more:** [Postman Migration](/get-started/import-export-data/postman-migration)
@@ -84,7 +80,7 @@ Your collection with all requests, folders, and configurations will be imported.
    - Download the export file
 2. **Import to Bruno:**
    - Open Bruno
-   - Click the **+** button in the top-left corner and select **Import Collection**.
+   - Press `⌘ O` (macOS) or `Ctrl O` (Windows/Linux) to open the Import page.
    - Select your exported data file
    - Click **Import**
 
@@ -112,8 +108,8 @@ Your collection with all requests, folders, and configurations will be imported.
 
 2. **Import to Bruno:**
    - Open Bruno
-   - Click the **+** button in the top-left corner and select **Import Collection**.
-   - Drag and drop your exported file (`.yaml` or `.json`), or click to browse
+   - Press `⌘ O` (macOS) or `Ctrl O` (Windows/Linux) to open the Import page.
+   - Drag and drop your exported file (`.yaml` or `.json`), or click **select files** to browse
    - Click **Import**
 
 ---
@@ -130,13 +126,10 @@ Your collection with all requests, folders, and configurations will be imported.
 **Steps:**
 
 1. Open Bruno
-2. Click the **+** button in the top-left corner and select **Import Collection**.
-3. Select **Clone from Git Repository**
-4. Enter the Git repository URL
-5. Choose the local destination folder
-6. Click **Clone**
-
-![Clone Git Repository](/images/screenshots/get-started/import-export/import_collection/import-git-repo-modal.webp)
+2. On the Start page, which Bruno shows when no tabs are open, click **Clone a collection from Git**.
+3. Enter the **Git Repository URL**
+4. Choose the local destination **Location**
+5. Click **Clone**
 
 The collection will be cloned and you can start using it immediately. Any changes you make can be committed back to the repository.
 
@@ -161,8 +154,8 @@ The collection will be cloned and you can start using it immediately. Any change
    - Use a valid **OpenAPI 2.0** (Swagger 2.0) or **OpenAPI 3.x** spec
 2. **Import to Bruno:**
    - Open Bruno
-   - Click the **+** button in the top-left corner and select **Import Collection**.
-   - Drag and drop your OpenAPI file (`.json` or `.yaml`), or click to browse
+   - Press `⌘ O` (macOS) or `Ctrl O` (Windows/Linux) to open the Import page.
+   - Drag and drop your OpenAPI file (`.json` or `.yaml`), or click **select files** to browse
 3. **Configure import settings:**
    - Set **Folder arrangement** to **Tags** (default) or **Paths**
    - Expand **Advanced** and choose **Naming requests**:
@@ -186,8 +179,8 @@ The collection will be cloned and you can start using it immediately. Any change
 **Steps:**
 
 1. Open Bruno
-2. Click the **+** button in the top-left corner and select **Import Collection**.
-3. Enter the OpenAPI specification URL (e.g., `https://api.example.com/openapi.json`)
+2. Press `⌘ O` (macOS) or `Ctrl O` (Windows/Linux) to open the Import page.
+3. Paste the OpenAPI specification URL (e.g., `https://api.example.com/openapi.json`) and press `Enter`
 4. Configure **Folder arrangement**, **Naming requests**, and **Set authentication at collection level** the same way as file import
 5. Click **Import**
 
@@ -212,8 +205,8 @@ Bruno will automatically generate requests for all API endpoints defined in the 
    - Or download it from the service endpoint (usually available at `?wsdl`)
 2. **Import to Bruno:**
    - Open Bruno
-   - Click the **+** button in the top-left corner and select **Import Collection**.
-   - Drag and drop your `.wsdl` file, or click to browse
+   - Press `⌘ O` (macOS) or `Ctrl O` (Windows/Linux) to open the Import page.
+   - Drag and drop your `.wsdl` file, or click **select files** to browse
    - Click **Import**
 
 **Complete guide:** [SOAP Requests](/converters/wsdl-to-bruno)
