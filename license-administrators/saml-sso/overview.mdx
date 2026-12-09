@@ -142,7 +142,7 @@ Most identity providers do **not** include group membership in a SAML assertion 
 | Identity provider | Where to configure it | Watch out for |
 |---|---|---|
 | **Okta** | SAML Settings → **Group Attribute Statements** ([guide](./configure-saml-sso-with-okta#step-4-configure-attribute-statements)) | A Profile attribute alone does not include group names; group-assigned users need the Group Attribute Statement |
-| **Entra ID** | Attributes & Claims → **Add a group claim** ([guide](./configure-saml-sso-with-entra-id#step-4-configure-attributes--claims)) | Check "Customize the name of the group claim" and set it to `groups`, otherwise the claim arrives as a full URI |
+| **Entra ID** | Attributes & Claims → **Add a group claim** ([guide](./configure-saml-sso-with-entra-id#step-4-configure-attributes-&-claims)) | Check "Customize the name of the group claim" and set it to `groups`, otherwise the claim arrives as a full URI |
 | **Other / generic SAML** | Look for a "group attribute", "memberOf" or "group attribute statement" option in the SAML app settings | Many providers default the attribute name to `memberOf`, which Bruno does **not** recognize — rename it to `groups`. Also scope it to groups assigned to the Bruno app rather than the user's entire directory |
 
 Then in **License Portal → Settings → SSO → Role Mapping**, enter the **exact group names** as your IdP emits them — for example `Bruno-Admins` under Admin Roles and `Bruno-Users` under User Roles.
