@@ -133,6 +133,31 @@ Fully quit Claude Desktop (⌘Q on macOS) and reopen it.
 
 Collections are discovered automatically. To pin one, append `"--collection", "/path/to/collection"` to `args` (see [Options](#options)).
 
+## Nodecode
+
+Install [Nodecode](https://nodecode.ai/docs/install) and enable its MCP client cell:
+
+```bash
+nodecode add nc://mcp
+```
+
+Add `bruno` under `mcp.servers` in `~/.nodecode/config.jsonc`:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "bruno": {
+        "command": "npx",
+        "args": ["-y", "@usebruno/mcp"]
+      }
+    }
+  }
+}
+```
+
+Check the connection with `/mcp` in a Nodecode session. To pin a collection, append `"--collection", "/path/to/collection"` to `args` (see [Options](#options)).
+
 ## MCP Inspector
 
 ```bash
