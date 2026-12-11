@@ -8,10 +8,6 @@ An OpenAPI document already describes paths, methods, status codes, and response
 
 This guide loads a spec into Bruno, creates a spec-linked mock, generates responses from operations, and starts the server.
 
-<Warning>
-  Mock Servers are in **Beta**. They are on by default and appear in the sidebar. To hide them, turn off **Mock Server** under **Preferences → Beta**.
-</Warning>
-
 ## 1. Open an OpenAPI spec
 
 Bruno can view and work with existing OAS files. Full steps, including screenshots, are in [Viewing Existing OAS Files](/open-api/createOAS#viewing-existing-oas-files).
@@ -23,7 +19,7 @@ Bruno can view and work with existing OAS files. Full steps, including screensho
 
 ![OpenAPI spec open in the Bruno API Designer](/images/screenshots/v4/mock-severs/tutorial-openapi-spec-view.webp)
 
-Keep the spec in the workspace so the mock can stay linked to it.
+You can also skip this step and pick a spec file with **Browse** when you create the mock server. Bruno links the mock to that file without adding it to the workspace.
 
 ## 2. Create a Mock Server from the spec
 
@@ -46,14 +42,11 @@ Before Bruno creates the mock server, it validates the selected spec. The spec m
 
 
 
-## 3. Generate from API Spec
+## 3. Review responses generated from the spec
 
-On the **Responses** tab you get two entry points:
+When **Sync mock responses with API spec** is checked on creation, Bruno creates one mock response per operation and status in the spec. Bodies come from examples in the spec when present, otherwise from the schema where Bruno can derive them. If you unchecked it, click **Sync with Spec** on the **Responses** tab to generate them.
 
-- **New Mock Response** - a blank mock you fill in yourself.
-- **Generate from API Spec** - one mock response per operation and status in the spec. Bodies come from examples in the spec when present, otherwise from the schema where Bruno can derive them.
-
-Click **Generate from API Spec**. Generated items appear on the **Responses** tab. Search to jump to a path or operation name.
+Generated items appear on the **Responses** tab. Search to jump to a path or operation name. Click **New Mock Response** to add a blank mock you fill in yourself.
 
 ![Responses tab populated with mock responses generated from the spec](/images/screenshots/v4/mock-severs/tutorial-openapi-mock-generate-from-spec.webp)
 
@@ -63,7 +56,7 @@ Click **Generate from API Spec**. Generated items appear on the **Responses** ta
 
 ## 4. Sync with Spec
 
-If the OpenAPI file changes, use **Sync with Spec**. Bruno re-imports the spec and updates responses that still match an operation (method and path). Custom responses you added or changed stay in place.
+If the OpenAPI file changes, use **Sync with Spec**. Bruno re-imports the spec, updates responses that still match an operation (method and path), and adds responses for new endpoints. Custom responses without a matching endpoint stay in place.
 
 Use this after you add endpoints, rename paths, or update example payloads in the spec.
 
