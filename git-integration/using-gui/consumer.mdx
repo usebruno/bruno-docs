@@ -9,21 +9,19 @@ This guide covers Git operations for team members who clone and consume shared c
   Cloning, fetching, and pulling are available in the **free version** starting from Bruno 3.0.0. Choosing which remote and branch to pull from requires [Pro or Ultimate](https://www.usebruno.com/pricing).
 </Info>
 
-## Cloning Collections from GitHub
+## Cloning Collections from Git
 
-To clone a collection from GitHub into **Bruno**, you need to have an existing collection repository hosted on GitHub.
+To clone a collection into **Bruno**, you need an existing collection repository hosted on GitHub, GitLab, Bitbucket or any other Git host.
 
 For example, you can use this [Bruno repository](https://github.com/usebruno/github-rest-api-collection) and follow the steps below.
 
-1. Launch **Bruno**. On the Start page, which Bruno shows when no tabs are open, click **Clone a collection from Git**.
-
-2. Enter the **Git Repository URL**.
-
-3. Choose a **Location** to clone the collection to, then click **Clone**.
-
-![Choose Location](/images/screenshots/git-integration/git-gui/consumer/3-enter-repo-location.webp)
-
-4. After the cloning process completes, select the **Collection** you want to open and click **Open**.
+1. Open the clone form in one of these ways:
+   - In the **Open collection** modal, select the **Git** page. The **From Git repo URL** tab opens.
+   - On the Start page, which Bruno shows when no tabs are open, click **Clone a collection from Git**. This opens the **Clone Git Repository** dialog.
+2. Enter the **Repository URL**. Once the URL is valid, Bruno loads the repository's branches and preselects the default branch.
+3. Choose the **Clone to location** and, optionally, a different **Branch**.
+4. Click **Clone**. When cloning finishes, Bruno lists the collections it found in the repository. Collections with an invalid configuration are listed in a warning below the list.
+5. Select the collections you want, then click **Open**.
 
 ![Collection Open](/images/screenshots/git-integration/git-gui/consumer/4-collection-open.webp)
 
