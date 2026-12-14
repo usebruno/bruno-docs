@@ -58,7 +58,7 @@ Where:
 - `-s`, `--source`: Path to the Postman collection JSON (v2.1)
 - `-o`, `--output`: Directory for the generated OpenCollection folder
 - `-n`, `--collection-name`: Optional display name for the collection
-- `-e`, `--env`: Optional path to a Postman environment JSON export
+- `-e`, `--env`: Optional path to a Postman environment JSON export. Repeat the flag to import more than one environment
 - `--preserve-scripts`: Keep Postman scripts as written instead of translating `pm.*` calls to Bruno's `bru.*` API
 
 The CLI writes OpenCollection YAML only (`opencollection.yml`, `folder.yml` per folder, one `.yml` per request). Converter warnings print one line each. If any issue is an error, the command exits non-zero.
