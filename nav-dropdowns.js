@@ -105,7 +105,7 @@
         { label: "OpenAPI", href: "/open-api/overview" },
         { label: "OpenCollection YAML", href: "/opencollection-yaml/overview" },
         { label: "Converters", href: "/converters/overview" },
-        { label: "Bru Lang", href: "/bru-lang/overview" },
+        { label: "Bru Lang (Deprecated)", href: "/bru-lang/overview" },
       ],
       Licensing: [
         { label: "Overview", href: "/license-overview" },

@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 ---
 
 
-Starting with Bruno 3.0.0, you can save your API request data using YAML (`.yml`) files as an alternative to the `.bru` format. This YAML format follows the [OpenCollection specification](https://spec.opencollection.com/), an **open specification created by Bruno** for defining executable API collections.
+OpenCollection YAML is the default format for Bruno collections. Request data is saved as YAML (`.yml`) files, with `opencollection.yml` as the collection root. This format follows the [OpenCollection specification](https://spec.opencollection.com/), an **open specification created by Bruno** for defining executable API collections. The legacy Bru (`.bru`) format remains supported through January 2028.
 
 <Info>
   Bru to YAML migration is now available. See the [YAML Migration](/bru-lang/yaml-migration) guide to convert existing `.bru` collections to OpenCollection YAML.
@@ -162,7 +162,7 @@ When you drag a request from one collection to another that uses a different for
 
 ## Migration
 
-Bruno supports both `.bru` and `.yml` formats, so you can migrate your collections gradually. Both formats can coexist within the same collection during the transition period.
+Bruno supports both `.bru` and `.yml` formats during the transition, but a single collection cannot mix them. All requests in a collection must use the same format. Migrate a whole collection at once with the [YAML Migration](/bru-lang/yaml-migration) guide.
 
 
 ## Resources

@@ -82,7 +82,7 @@ docker run --rm -v %cd%:/bruno usebruno/cli run
 
 ```bash
 docker run --rm -v $(pwd):/bruno usebruno/cli run ./api-tests
-docker run --rm -v $(pwd):/bruno usebruno/cli run ./api-tests/login.bru
+docker run --rm -v $(pwd):/bruno usebruno/cli run ./api-tests/login.yml
 ```
 
 ### Choose an environment
@@ -128,7 +128,7 @@ docker run --rm -v $(pwd):/bruno usebruno/cli run
 
 ### Bake collection into a custom image
 
-Best for CI pipelines and distributable test suites. Create a `Dockerfile` next to your `bruno.json`:
+Best for CI pipelines and distributable test suites. Create a `Dockerfile` next to your `opencollection.yml`:
 
 ```dockerfile
 FROM usebruno/cli:3.4.2-alpine

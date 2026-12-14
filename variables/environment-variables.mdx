@@ -160,15 +160,6 @@ On import or when opening a collection, if no recent environment is selected fro
 After you set **Local** as the default, the collection config includes that choice. Exact field placement depends on format:
 
 <Tabs>
-  <Tab title="Bru Collections">
-    ```json title="bruno.json"
-    {
-      "version": "1",
-      "name": "my-api",
-      "defaultEnvironment": "Local"
-    }
-    ```
-  </Tab>
   <Tab title="OpenCollection YAML">
     ```yaml title="opencollection.yml"
     opencollection: 1.0.0
@@ -177,6 +168,15 @@ After you set **Local** as the default, the collection config includes that choi
     extensions:
       bruno:
         defaultEnvironment: Local
+    ```
+  </Tab>
+  <Tab title="Bru Collections">
+    ```json title="bruno.json"
+    {
+      "version": "1",
+      "name": "my-api",
+      "defaultEnvironment": "Local"
+    }
     ```
   </Tab>
 </Tabs>
