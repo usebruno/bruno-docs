@@ -1512,8 +1512,8 @@ Here are all available utility methods:
 | bru.isSafeMode()                 | Detects whether the script is running in Safe Mode.       |
 | bru.cwd()                        | Returns the current working directory.                    |
 | bru.runRequest(requestPathName)  | Executes a request by its path name.                      |
-| bru.getAssertionResults()        | Retrieves the results of assertions.                      |
-| bru.getTestResults()             | Fetches the test results.                                 |
+| bru.getAssertionResults()        | Returns assertion results with a summary and results array. |
+| bru.getTestResults()             | Returns test results with a summary and results array.      |
 | bru.cookies              | Request-scoped helpers on `bru.cookies` (read / iterate / write) and optional `bru.cookies.jar()`. |
 
 ### `bru.sendRequest(options, callback?)`
@@ -1711,32 +1711,47 @@ console.log("Cleanup status:", cleanupResponse.status);
 
 ### `bru.getTestResults()`
 
-Returns the test results for the current request as an array of result objects. Each object contains the test name and its pass/fail status. Use in **test** scripts to inspect or log outcomes programmatically.
+Returns the results of the `test()` calls made so far in this script. The return value has a `summary` object and a `results` array. Use in **test** scripts to inspect or log outcomes programmatically.
 
 ```javascript
-const testResults = await bru.getTestResults();
-console.log("Test results:", testResults);
-// Output: [{ name: "status is 200", status: "pass" }, { name: "has token", status: "fail" }]
+const { summary, results } = await bru.getTestResults();
+console.log(`${summary.passed}/${summary.total} passed`);
+// summary: { total: 2, passed: 1, failed: 1, skipped: 0 }
+// results: [
+//   { status: "pass", description: "status is 200" },
+//   { status: "fail", description: "has token", error: "..." }
+// ]
 
-// Log only failing tests
-testResults.filter(r => r.status === "fail").forEach(r => {
-  console.error("FAILED:", r.name);
+results.filter((r) => r.status === "fail").forEach((r) => {
+  console.error("FAILED:", r.description);
 });
 ```
 
+Each entry in `results` includes `status` (`pass` or `fail`) and `description`. Failed tests can also include `expected`, `actual`, and `error`.
+
 ### `bru.getAssertionResults()`
 
-Returns the assertion results for the current request as an array of result objects, each describing the expression, expected value, actual value, and pass/fail status. Use in **test** scripts.
+Returns the results of the request's Assert tab. The return value uses the same shape as `bru.getTestResults()`: a `summary` object and a `results` array. Assertions run after the post-response script, so a **test** script is the first place that can read them.
 
 ```javascript
-const assertionResults = await bru.getAssertionResults();
-console.log("Assertion results:", assertionResults);
-// Output: [{ lhs: "res.status", operator: "eq", rhs: "200", status: "pass" }]
+const { summary, results } = await bru.getAssertionResults();
+console.log(`${summary.passed}/${summary.total} assertions passed`);
+// summary: { total: 1, passed: 1, failed: 0, skipped: 0 }
+// results: [
+//   {
+//     status: "pass",
+//     lhsExpr: "res.status",
+//     rhsExpr: "eq 200",
+//     operator: "eq",
+//     rhsOperand: 200
+//   }
+// ]
 
-// Count how many assertions failed
-const failures = assertionResults.filter(a => a.status === "fail");
+const failures = results.filter((a) => a.status === "fail");
 console.log(`${failures.length} assertion(s) failed`);
 ```
+
+Each entry in `results` includes `status`, `lhsExpr`, `rhsExpr`, `operator`, and `rhsOperand`. Failed assertions can also include `error`.
 
 ## Cookies
 
