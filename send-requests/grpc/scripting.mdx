@@ -4,9 +4,9 @@ sidebarTitle: "Scripting"
 description: "Request-level JavaScript hooks, bru.grpc APIs, tests, and assertions for gRPC calls."
 ---
 
-<Warning>
-  gRPC scripting is in **Beta**. Open a gRPC request and use the **Script (Beta)** tab to write hooks with the `bru.grpc` APIs.
-</Warning>
+<Note>
+  gRPC scripting is generally available in Bruno **4.5.0** or higher. In earlier versions, turn on **gRPC Scripting** in the **Beta** tab of [Preferences](/get-started/configure/settings#beta).
+</Note>
 
 HTTP requests in Bruno already support pre-request scripts, post-response scripts, tests, and assertions. gRPC requests now have the same kind of automation at the **request** level: four hooks along the call lifecycle, a read-only `bru.grpc.*` API, and `test()` / `expect()` on inbound messages and at the end of the call.
 
@@ -36,7 +36,7 @@ The usual `bru.*` helpers (variables, `sendRequest`, `sleep`, `interpolate`, OAu
 ## How to add a script
 
 1. Open a gRPC request.
-2. Go to the **Script (Beta)** tab.
+2. Go to the **Script** tab.
 3. Choose a hook and write JavaScript using the `bru.grpc` APIs. Autocomplete and lint cover `bru.grpc.*`.
 4. Send the request. Tests from After Message Receive and After Call End appear in the **Tests** tab.
 
