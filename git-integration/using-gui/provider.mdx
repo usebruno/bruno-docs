@@ -289,17 +289,40 @@ When conflicts are detected, Bruno provides information and options to resolve c
 
 #### Visual Conflict Editor
 
-The conflict editor provides:
+The conflict editor shows your local version (**Current**) and the remote version (**Incoming**) side by side, with a preview of the merged file under **Result**.
 
-- **File List** - Shows all conflicted and non-conflicted files with status indicators
-- **Diff View** - For each conflict, choose to:
-  - Accept Incoming (remote version)
-  - Accept Current (local version)
-  - Accept Both (merge both versions)
+1. Under **Conflicting Changes**, click a file to open it in the conflict editor. If you see **Keep file** or **Delete file** instead of checkboxes, follow [Deleted or Renamed Files](#deleted-or-renamed-files).
+2. For each conflict, select the checkbox next to the version you want to accept:
+   - **Current** to keep your local version
+   - **Incoming** to keep the remote version
+   - Both checkboxes to keep both versions
+3. Check the **Result** pane. If the file has more than one conflict, use the arrows at the top right to move between them until **Unresolved** is 0.
+4. Click the **lock** icon next to the file name under **Conflicting Changes** to lock in your choices. The icon appears once every conflict in the file is resolved, and the **Result** pane then shows **Locked**.
+5. Repeat these steps for every file under **Conflicting Changes**.
+6. Enter a commit message and click **Continue** to complete the merge.
 
-Once all conflicts are resolved, enter a commit message and click the **Lock** icon to complete the merge.
+To change your selection after locking a file, click the lock icon again to unlock it.
 
-![Conflict Editor](/images/screenshots/git-integration/git-gui/14-merge-conflicts.webp)
+![Conflict editor with the Current version selected and the file locked](/images/screenshots/git-integration/git-gui/14-merge-conflicts.webp)
+
+#### Deleted or Renamed Files
+
+When one branch deletes or renames a file that the other branch also changed, there may be no lines to compare. In Bruno 4.3.0 and later, the editor explains what each branch did and asks you to choose what happens to the file. These files are marked **D** (deleted) or **R** (renamed) under **Conflicting Changes**.
+
+1. Under **Conflicting Changes**, click the file to open it.
+2. Choose how to resolve the conflict:
+   - **Keep file** keeps the file in the merge.
+   - **Delete file** removes the file from the merge.
+3. Resolve any other files under **Conflicting Changes**.
+4. Enter a commit message and click **Continue** to complete the merge.
+
+![Conflict editor asking whether to keep or delete a file that the incoming branch deleted](/images/screenshots/git-integration/git-gui/15-deleted-file-conflict.webp)
+
+Bruno locks the file as soon as you choose, so you don't need to click the lock icon. To change your mind before you click **Continue**, open the file and choose the other option.
+
+If both branches deleted the file, **Delete file** is the only option and is already selected when you open the file.
+
+A renamed file can appear more than once, with one entry for each name. Choose **Keep file** for the name you want and **Delete file** for the others.
 
 ---
 
