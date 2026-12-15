@@ -38,14 +38,14 @@ This guide walks through installing the frontend and backend plugins, configurin
 - Frontend: **new frontend system** or **legacy frontend system**
 - Access to configure the frontend, backend, and `app-config.yaml`
 - SCM access configured under `integrations.*` for the hosts that hold your collections
-- Built and tested on **Backstage 1.54** (see the compatibility table published with the Beta release)
+- Supports **Backstage 1.51 and later** (currently tested through **1.57**)
 
 ## Packages
 
 | Package | Installed in | Role |
 |---|---|---|
-| `@usebruno/backstage-plugin-bruno` | `packages/app` | Dashboard, wizard, entity cards, Collection tab |
-| `@usebruno/backstage-plugin-bruno-backend` | `packages/backend` | Catalog module + `/api/bruno` routes |
+| `@usebruno/backstage-plugin` | `packages/app` | Dashboard, wizard, entity cards, Collection tab |
+| `@usebruno/backstage-plugin-backend` | `packages/backend` | Catalog module + `/api/bruno` routes |
 
 A typical Backstage app looks like this. Run install commands from the **root** of your existing application:
 
@@ -60,19 +60,19 @@ my-backstage-app/
 └── package.json
 ```
 
-Translations: `import { brunoTranslationRef } from '@usebruno/backstage-plugin-bruno/alpha'`
+Translations: `import { brunoTranslationRef } from '@usebruno/backstage-plugin/alpha'`
 
 ## 1. Install the backend
 
 ```bash
-yarn --cwd packages/backend add @usebruno/backstage-plugin-bruno-backend
+yarn --cwd packages/backend add @usebruno/backstage-plugin-backend
 ```
 
 ```ts
 // packages/backend/src/index.ts
-import { catalogModuleBruno } from '@usebruno/backstage-plugin-bruno-backend';
+import { catalogModuleBruno } from '@usebruno/backstage-plugin-backend';
 
-backend.add(import('@usebruno/backstage-plugin-bruno-backend')); // /api/bruno routes
+backend.add(import('@usebruno/backstage-plugin-backend')); // /api/bruno routes
 backend.add(catalogModuleBruno); // kind: Bruno in the catalog
 ```
 
@@ -88,7 +88,7 @@ Without the catalog module, `kind: Bruno` entities are rejected.
 ### New frontend system
 
 ```bash
-yarn --cwd packages/app add @usebruno/backstage-plugin-bruno
+yarn --cwd packages/app add @usebruno/backstage-plugin
 ```
 
 ```tsx
@@ -96,7 +96,7 @@ yarn --cwd packages/app add @usebruno/backstage-plugin-bruno
 import brunoPlugin, {
   brunoAppModule,
   brunoCatalogModule,
-} from '@usebruno/backstage-plugin-bruno';
+} from '@usebruno/backstage-plugin';
 
 export default createApp({
   features: [
@@ -115,7 +115,7 @@ The backend setup and `catalog.rules` are the same as for the new frontend syste
 #### 1. Install the package
 
 ```bash
-yarn --cwd packages/app add @usebruno/backstage-plugin-bruno
+yarn --cwd packages/app add @usebruno/backstage-plugin
 ```
 
 #### 2. Add routes, route binding, and icon (`packages/app/src/App.tsx`)
@@ -128,7 +128,7 @@ import {
   BrunoDashboardPage,
   BrunoKindIcon,
   brunoPlugin,
-} from '@usebruno/backstage-plugin-bruno';
+} from '@usebruno/backstage-plugin';
 
 const app = createApp({
   apis,
@@ -153,7 +153,7 @@ The `catalogIndex` binding controls where the user lands after deleting a collec
 
 ```tsx
 // packages/app/src/components/Root/Root.tsx
-import { BrunoKindIcon } from '@usebruno/backstage-plugin-bruno';
+import { BrunoKindIcon } from '@usebruno/backstage-plugin';
 
 <SidebarItem icon={BrunoKindIcon} to="bruno" text="Bruno" />
 ```
@@ -177,7 +177,7 @@ import {
   isBrunoEntity,
   isUiBrunoEntity,
   useUiCollectionPermissions,
-} from '@usebruno/backstage-plugin-bruno';
+} from '@usebruno/backstage-plugin';
 
 // API entity
 const apiPage = (
