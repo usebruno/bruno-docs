@@ -4,21 +4,15 @@ sidebarTitle: "Integration"
 description: "Install the Bruno Backstage plugin and register kind: Bruno in your catalog."
 ---
 
-The Bruno Backstage plugin brings your Git-hosted Bruno collections into the Backstage Software Catalog. It registers collections as `kind: Bruno` entities, links them to the APIs they cover, and displays Bruno API Docs inside Backstage.
+The Bruno Backstage plugin brings your Git-hosted Bruno collections into the Backstage Software Catalog. It registers collections as `kind: Bruno` entities, links them to the APIs they cover, and previews Bruno collections inside Backstage.
 
 This guide walks through installing the frontend and backend plugins, configuring Git access, and verifying the integration.
-
-<Note>
-  **Already using Backstage?** Install the Bruno packages into your existing Backstage application. You don't need to clone or deploy the Bruno demo repository.
-
-  The [Bruno Backstage plugin repository](https://github.com/usebruno/bruno-backstage-plugin) is for plugin development and demonstration.
-</Note>
 
 ## How it works
 
 <Steps>
   <Step title="Register a collection">
-    Add a `kind: Bruno` descriptor with a `catalog-info.yaml`, an entry in `app-config.yaml`, or the **Add Bruno Collection** wizard. Point `spec.url` at the folder that holds `bruno.json` or `opencollection.yml`, and optionally link the APIs with `spec.partOf`.
+    Tell Backstage about a Bruno collection by creating a `kind: Bruno` catalog entity. Choose one of three paths: commit a `catalog-info.yaml` next to the collection, add an entry under `bruno.collections` in `app-config.yaml`, or use the **Add Bruno Collection** wizard in the portal. Set `spec.url` to the folder that contains `opencollection.yml` or `bruno.json`, and optionally link related APIs with `spec.partOf`.
   </Step>
   <Step title="Backstage reads from Git">
     The plugin backend uses your existing `integrations.*` credentials to read the collection. It builds an OpenCollection document into `spec.definition` and keeps metadata such as request count in sync on the catalog processing loop.
@@ -27,7 +21,7 @@ This guide walks through installing the frontend and backend plugins, configurin
     The Bruno dashboard lists every `kind: Bruno` entity. Linked APIs show a **Bruno Collections** card, and each collection page shows ownership, related APIs, and a **Collection** tab.
   </Step>
   <Step title="Open in Bruno">
-    Developers can read Bruno docs inside Backstage, or use **Open in Bruno** to hand the repository off to the Bruno desktop app when they need to send or edit requests.
+    Developers can preview the Bruno collection inside Backstage, or use **Open in Bruno** to hand the repository off to the Bruno desktop app when they need to send or edit requests.
   </Step>
 </Steps>
 
@@ -46,8 +40,8 @@ This guide walks through installing the frontend and backend plugins, configurin
 
 | Package | Installed in | Role |
 |---|---|---|
-| `@usebruno/backstage-plugin` | `packages/app` | Dashboard, wizard, entity cards, Collection tab |
-| `@usebruno/backstage-plugin-backend` | `packages/backend` | Catalog module + `/api/bruno` routes |
+| [`@usebruno/backstage-plugin`](https://www.npmjs.com/package/@usebruno/backstage-plugin) | `packages/app` | Dashboard, wizard, entity cards, Collection tab |
+| [`@usebruno/backstage-plugin-backend`](https://www.npmjs.com/package/@usebruno/backstage-plugin-backend) | `packages/backend` | Catalog module + `/api/bruno` routes |
 
 A typical Backstage app looks like this. Run install commands from the **root** of your existing application:
 
