@@ -72,6 +72,11 @@ Under **Models**:
 4. Enable the model using its checkbox.
 5. Toggle the custom provider on.
 
+Each model added to an endpoint has an API format selector next to its name:
+
+- **Chat Completions** (default): Bruno calls the provider's Chat Completions API.
+- **Responses API**: Bruno calls the provider's Responses API. Choose this for models or gateways that only support the Responses API.
+
 Model IDs must match the provider exactly, including punctuation, versions, or tags. For example, Ollama may require `llama3.1:8b`, not only `llama3.1`.
 
 You can add multiple model IDs to one endpoint and configure multiple custom endpoints.
@@ -147,6 +152,12 @@ The endpoint is not running, the port is incorrect, or Bruno cannot reach the ho
 ### 404 Not Found
 
 Check the Base URL. Many compatible providers require an API prefix such as `/v1`.
+
+### Requests fail behind a proxy or with a private certificate
+
+Bruno sends AI provider requests through the proxy configured in **Preferences → Proxy** and trusts the custom CA certificate set in **Preferences → General**. See [Proxy configuration](/get-started/configure/proxy-config) to set them up.
+
+When a proxy or custom CA certificate is in use, Bruno does not follow redirects from the provider. If the test fails with a redirect error, update the Base URL to the final address.
 
 ### Unauthorized or forbidden
 
