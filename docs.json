@@ -553,6 +553,7 @@
                 "pages": [
                   "integrations/backstage/overview",
                   "integrations/backstage/integration",
+                  "integrations/backstage/using-the-plugin",
                   "integrations/backstage/add-a-collection",
                   "integrations/backstage/configuration"
                 ]
