@@ -39,7 +39,7 @@ description: "Use the Bruno MCP server so AI assistants can read, run, and edit 
 
 ## Why Bruno fits MCP naturally
 
-Bruno collections are plain files on disk (`.bru` or [OpenCollection YAML](https://docs.usebruno.com/opencollection-yaml/overview)). That already works well with AI agents that can read a repo. MCP goes further.
+Bruno collections are plain files on disk (`.bru` (deprecated) or [OpenCollection YAML](https://docs.usebruno.com/opencollection-yaml/overview)). That already works well with AI agents that can read a repo. MCP goes further.
 
 | Without MCP | With Bruno MCP |
 | --- | --- |
@@ -71,7 +71,7 @@ Bruno stays local-first and Git-friendly. MCP does not move your collections to 
 ## Requirements
 
 - Node.js **20.12** or later
-- A Bruno collection in `.bru` or OpenCollection YAML (`.yml`)
+- A Bruno collection in `.bru` (deprecated) or OpenCollection YAML (`.yml`)
 - An MCP client (Claude Code, Cursor, VS Code, Claude Desktop, Codex, and others)
 
 The package is [`@usebruno/mcp`](https://www.npmjs.com/package/@usebruno/mcp) on npm. Clients typically start it with `npx -y @usebruno/mcp`. The [Bruno CLI](https://docs.usebruno.com/bru-cli/overview) is bundled with the MCP server, so you do not install it separately.

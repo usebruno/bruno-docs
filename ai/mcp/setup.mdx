@@ -144,7 +144,7 @@ npx @modelcontextprotocol/inspector npx -y @usebruno/mcp
 At startup the server resolves which collections to expose. The first non-empty source wins.
 
 1. **Explicit flags.** `--collection` / `--workspace` (both repeatable). A workspace expands to its member collections.
-2. **CWD walk-up.** Looks for `bruno.json` / `opencollection.yml` / `workspace.yml` walking up from the working directory the client spawned the server in.
+2. **CWD walk-up.** Looks for `bruno.json` (deprecated) / `opencollection.yml` / `workspace.yml` walking up from the working directory the client spawned the server in.
 3. **Bruno desktop preferences** (on by default, use `--no-auto-discovery` to disable). Uses `lastOpenedWorkspaces`, `lastOpenedCollections`, and the default workspace from `preferences.json`.
    - macOS `~/Library/Application Support/bruno/preferences.json`
    - Windows `%APPDATA%/bruno/preferences.json`

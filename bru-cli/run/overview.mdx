@@ -14,7 +14,7 @@ This page walks through the common ways to run a collection: whole collections, 
 bru run [files or folders...] [options]
 ```
 
-Run the command from the collection root, the folder that contains `opencollection.yml` or `bruno.json`. File and folder paths are relative to that folder. To print the options for your installed version, run `bru run -h`.
+Run the command from the collection root, the folder that contains `opencollection.yml` or `bruno.json` (deprecated). File and folder paths are relative to that folder. To print the options for your installed version, run `bru run -h`.
 
 <Warning>
   **v3.0.0 Breaking Change** Starting from Bruno CLI v3.0.0, the default runtime
@@ -111,7 +111,7 @@ This will execute the collection twice. This is useful for load testing or when 
 
 ## Running a Collection with Environments
 
-You can run a collection using environment variables from a `.yml`, `.bru`, or `.json` file. This allows you to attach environments via the CLI from anywhere in the filesystem.
+You can run a collection using environment variables from a `.yml`, `.bru` (deprecated), or `.json` file. This allows you to attach environments via the CLI from anywhere in the filesystem. Prefer `.yml` environment files; `.bru` is deprecated and support ends in January 2028.
 
 ### Using Environment Files
 
@@ -132,7 +132,7 @@ bru run --env-file /Users/username/projects/api-testing/environments/prod.yml
 ```
 
 <Info>
-  Prefer OpenCollection YAML (`.yml`) environment files. Legacy `.bru` environments remain supported through January 2028. JSON environment files are also supported for global environments created in the Bruno app.
+  Use OpenCollection YAML (`.yml`) environment files. Legacy `.bru` (deprecated) environments are deprecated; support ends in January 2028. JSON environment files are also supported for global environments created in the Bruno app.
 </Info>
 
 ### Using JSON Environment Files

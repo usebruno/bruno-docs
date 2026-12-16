@@ -97,7 +97,7 @@ Starting with v4.0.0, variables are no longer limited to strings. You can store 
 | `boolean` | `true` |
 | `object` | `{ "host": "localhost" }` |
 
-In `.yml` files, each variable is an object with a `type` field and a `data` field. In `.bru` files, types are stored using `@number`, `@boolean`, or `@object` annotations placed on the line immediately above the variable. Object values use triple-quote (`'''`) blocks.
+In `.yml` files, each variable is an object with a `type` field and a `data` field. In `.bru` (deprecated) files, types are stored using `@number`, `@boolean`, or `@object` annotations placed on the line immediately above the variable. Object values use triple-quote (`'''`) blocks.
 
 <CodeGroup>
 
@@ -123,7 +123,7 @@ runtime:
       value: https://api.example.com
 ```
 
-```bru BRU format (.bru)
+```bru BRU format (.bru, deprecated)
 vars:pre-request {
   @number
   timeout: 30
@@ -167,7 +167,7 @@ In the Vars tab you can select the type of each variable using the type dropdown
 ![Variable type selector](/images/screenshots/v4/chores/data-types.webp)
 
 <Note>
-  **Backward compatibility:** Existing `.bru` files and environments that use plain string values continue to work without any changes or migration. The `@type(...)` annotation is only written when a non-string type is used.
+  **Backward compatibility:** Existing `.bru` (deprecated) files and environments that use plain string values continue to work without any changes or migration. The `@type(...)` annotation is only written when a non-string type is used.
 </Note>
 
 ### Variable autocomplete

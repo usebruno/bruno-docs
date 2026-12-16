@@ -38,7 +38,7 @@ Define tags once on a folder and every request inside it inherits them. Use this
 - **Combined with request tags** — effective tags for a request are its own tags plus inherited folder tags.
 - **Runner filters** — Collection Runner **Include tags** / **Exclude tags** (and the matching [CLI tag filters](/bru-cli/run/overview#filtering-requests-with-tags)) match on effective tags, so folder tags count the same as request tags.
 - **Visual distinction** — on a request or nested folder, direct tags stay editable as chips; inherited tags show separately (expand **Inherited from parent**) and name the source folder.
-- **Persistence** — tags are stored in the folder config (`folder.bru` or `folder.yml`) and travel with the collection through Git.
+- **Persistence** — tags are stored in the folder config (`folder.yml` or `folder.bru` (deprecated)) and travel with the collection through Git.
 
 Nested folders inherit from their parents the same way. A request two levels down gets tags from every ancestor folder plus its own.
 
@@ -55,7 +55,7 @@ You can hide folders from a collection without deleting them. Ignoring a folder 
 ![Ignore folder from the sidebar](/images/screenshots/v4/chores/ignore-folder.webp)
 
 <Info>
-  You no longer need to hand-edit the collection config file to ignore a folder. Use the sidebar menu instead. Bruno updates `opencollection.yml` or `bruno.json` for you.
+  You no longer need to hand-edit the collection config file to ignore a folder. Use the sidebar menu instead. Bruno updates `opencollection.yml` or `bruno.json` (deprecated) for you.
 </Info>
 
 ### Config after ignoring a folder
@@ -74,8 +74,8 @@ After you ignore a folder such as `assets` from the UI, Bruno appends it to the 
           - assets   # added when you choose Ignore on the assets folder
     ```
   </Tab>
-  <Tab title="Bru Collections">
-    ```json title="bruno.json"
+  <Tab title="Bru Collections (Deprecated)">
+    ```json title="bruno.json (deprecated)"
     {
       "ignore": [
         "node_modules",
