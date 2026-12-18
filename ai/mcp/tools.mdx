@@ -33,7 +33,7 @@ Every tool is marked as read-only or destructive, so clients that ask for approv
 | --- | --- |
 | `write_request` | Creates or edits a request (name, method, URL, headers, body, auth, assertions). Several requests can be written in one call. |
 | `delete_request` | Deletes requests. Requires `confirm: true`. |
-| `move_request` | Moves or copies a request to another folder or collection, converting between `.bru` and `.yml`. Never overwrites. |
+| `move_request` | Moves or copies a request to another folder or collection, converting between `.bru` (deprecated) and `.yml`. Never overwrites. |
 | `add_test_script` | Appends to or replaces a request's pre-request, post-response, or tests script. 50 KB per script. |
 | `remove_script` | Clears one script from a request. |
 | `set_environment_variable` | Adds or changes a variable. Changing a secret variable requires `overwriteSecret: true`. |
@@ -53,7 +53,7 @@ Do not point the assistant at production responses or cookies you would not past
 
 ## How writes behave
 
-- `.bru` files change only where edited. A `.yml` request is rewritten in full (as the Bruno app does), so YAML comments in request files are lost. `.yml` environments and `workspace.yml` keep their comments.
+- `.bru` (deprecated) files change only where edited. A `.yml` request is rewritten in full (as the Bruno app does), so YAML comments in request files are lost. `.yml` environments and `workspace.yml` keep their comments.
 - Secret values are never written to files. A secret variable is saved by name only. The value is passed per run through variables.
 - Writes stay inside the collection. Paths outside it, or inside `environments/`, `.git`, or `node_modules`, are refused.
 - A batch is checked in full before anything is written, so one bad item means no changes. A disk error partway through is not rolled back. The result lists what was written.

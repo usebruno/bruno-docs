@@ -93,7 +93,26 @@ Bruno lets you compose and save multiple messages inside a single WebSocket requ
 Multiple messages are saved directly in your collection files so they are version-controllable and portable.
 
 <CodeGroup>
-```bru BRU format (.bru)
+```yaml YAML format (.yml)
+info:
+  name: web-socket
+  type: ws
+  seq: 1
+
+ws:
+  url: wss://echo.websocket.org
+  messages:
+    - name: message 1
+      type: json
+      body: |-
+        {"name":"Bruno"}
+    - name: message 2
+      type: json
+      body: |-
+        {"msg":"The most loving API client by developers"}
+```
+
+```bru BRU format (.bru, deprecated)
 meta {
   name: web-socket
   type: ws
@@ -113,24 +132,5 @@ body:ws {
     {"msg":"The most loving API client by developers"}
   }
 }
-```
-
-```yaml YAML format (.yml)
-info:
-  name: web-socket
-  type: ws
-  seq: 1
-
-ws:
-  url: wss://echo.websocket.org
-  messages:
-    - name: message 1
-      type: json
-      body: |-
-        {"name":"Bruno"}
-    - name: message 2
-      type: json
-      body: |-
-        {"msg":"The most loving API client by developers"}
 ```
 </CodeGroup>

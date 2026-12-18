@@ -143,14 +143,14 @@ Bruno marks that environment as the collection default and saves it to the colle
 | You run the collection with Bruno CLI and omit `--env` | The collection's default environment, if one is configured |
 
 <Info>
-  The default environment is shareable with the collection. Setting it updates collection config (`bruno.json` or OpenCollection YAML), not only your local UI state.
+  The default environment is shareable with the collection. Setting it updates collection config (`bruno.json` (deprecated) or OpenCollection YAML), not only your local UI state.
 </Info>
 
 ### Persistence and export
 
 The default environment is persisted in the collection configuration and included when you export the collection:
 
-- **Bruno native** -  stored in `bruno.json`
+- **Bruno native** -  stored in `bruno.json` (deprecated)
 - **OpenCollection YAML** - stored in `opencollection.yml`
 
 On import or when opening a collection, if no recent environment is selected from the UI snapshot, Bruno falls back to this configured default.
@@ -160,15 +160,6 @@ On import or when opening a collection, if no recent environment is selected fro
 After you set **Local** as the default, the collection config includes that choice. Exact field placement depends on format:
 
 <Tabs>
-  <Tab title="Bru Collections">
-    ```json title="bruno.json"
-    {
-      "version": "1",
-      "name": "my-api",
-      "defaultEnvironment": "Local"
-    }
-    ```
-  </Tab>
   <Tab title="OpenCollection YAML">
     ```yaml title="opencollection.yml"
     opencollection: 1.0.0
@@ -179,15 +170,24 @@ After you set **Local** as the default, the collection config includes that choi
         defaultEnvironment: Local
     ```
   </Tab>
+  <Tab title="Bru Collections (Deprecated)">
+    ```json title="bruno.json"
+    {
+      "version": "1",
+      "name": "my-api",
+      "defaultEnvironment": "Local"
+    }
+    ```
+  </Tab>
 </Tabs>
 
 ## Using the ./environment directory
 
 Environment variables are synced with the `/environments` directory inside your collection. You can also create and manage environments there.
 
-Each environment is saved in a `<environment-name>.bru` file or a `.yml` file depending on the format in use.
+Each environment is saved in a `<environment-name>.bru` (deprecated) file or a `.yml` file depending on the format in use.
 
-**BRU format** (`local.bru`)
+**BRU format (deprecated)** (`local.bru` (deprecated))
 
 ```bash
 vars {

@@ -47,30 +47,18 @@ First, create a directory to store your shared scripts. This can be anywhere in 
 ```bash
 project/
 ├── collection-a/
-│   └── bruno.json
+│   └── opencollection.yml
 ├── collection-b/
-│   └── bruno.json
+│   └── opencollection.yml
 └── shared-scripts/
     └── utils.js
 ```
 
 #### 2. Configure Shared Scripts Directory
 
-##### 2.1 Configure bruno.json
+##### 2.1 Configure opencollection.yml
 
-In each BRU collection's `bruno.json` file, add the `additionalContextRoots` configuration under the `scripts` object:
-
-```json showLineNumbers
-{
-  "scripts": {
-    "additionalContextRoots": ["./path/to/shared/scripts"]
-  }
-}
-```
-
-##### 2.2 Configure opencollection.yml
-
-In each YML collection's `opencollection.yml` file, add the `additionalContextRoots` configuration under the `extensions.bruno.scripts` object:
+In each OpenCollection YAML collection's `opencollection.yml` file, add the `additionalContextRoots` configuration under the `extensions.bruno.scripts` object:
 
 ```yml showLineNumbers
 extensions:
@@ -78,6 +66,18 @@ extensions:
     scripts:
       additionalContextRoots:
         - "./path/to/shared/scripts"
+```
+
+##### 2.2 Configure `bruno.json` (deprecated)
+
+In each Bru (deprecated) collection's `bruno.json` (deprecated) file, add the `additionalContextRoots` configuration under the `scripts` object:
+
+```json showLineNumbers
+{
+  "scripts": {
+    "additionalContextRoots": ["./path/to/shared/scripts"]
+  }
+}
 ```
 
 #### 3. Create Shared Scripts

@@ -62,7 +62,7 @@ A GitHub Actions workflow is a YAML file in `.github/workflows/`. Each line tell
 | `uses: actions/checkout@v6` | A reusable GitHub Action that clones your repository onto the runner so Bruno can read your collection files. |
 | `uses: usebruno/bruno-cli-action@v1` | Bruno's official action. Format is `owner/repo@version`: `usebruno` is the org, `bruno-cli-action` is the action repo, `@v1` pins the major version (gets compatible updates automatically). |
 | `with:` | Inputs you pass into the action, like function arguments. |
-| `working-directory: tests/payments` | The folder on the runner where Bruno runs. Point this at your collection root (the folder that contains `opencollection.yml` or `bruno.json`). Think of it as `cd tests/payments` before running `bru`. |
+| `working-directory: tests/payments` | The folder on the runner where Bruno runs. Point this at your collection root (the folder that contains `opencollection.yml` or `bruno.json` (deprecated)). Think of it as `cd tests/payments` before running `bru`. |
 | `command: 'run --env prod'` | The CLI command without the `bru` prefix. The action prepends `bru`, so this becomes `bru run --env prod`. `--env prod` selects the `prod` environment from your collection. |
 
 In plain terms: GitHub checks out your code, moves into your collection folder, installs Bruno CLI, runs your collection against the `prod` environment, and reports pass or fail.
@@ -121,9 +121,9 @@ bruno-automation-demo-workspace/
 │       ├── 02-ci-workflow/
 │       ├── 03-release-gates/
 │       ├── environments/
-│       │   ├── ci.bru
-│       │   ├── local.bru
-│       │   └── staging.bru
+│       │   ├── ci.yml
+│       │   ├── local.yml
+│       │   └── staging.yml
 │       └── opencollection.yml
 ├── environments/
 │   ├── ci.yml

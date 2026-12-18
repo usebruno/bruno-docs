@@ -3,19 +3,19 @@ title: "YAML Migration"
 sidebarTitle: "YAML Migration"
 ---
 
-Starting with Bruno v3.1.0, new and imported collections use [OpenCollection YAML](/opencollection-yaml/overview) by default. If you have existing `.bru` collections, you can migrate them in a few steps.
+Starting with Bruno v3.1.0, new and imported collections use [OpenCollection YAML](/opencollection-yaml/overview) by default. If you have existing `.bru` (deprecated) collections, you can migrate them in a few steps.
 
 <Note>
-  All requests in a collection must use the same format. A collection cannot mix `.bru` and `.yml` files. Migration is available in Bruno v4.1.0 and higher.
+  All requests in a collection must use the same format. A collection cannot mix `.bru` (deprecated) and `.yml` files. Migration is available in Bruno v4.1.0 and higher.
 </Note>
 
 <Warning>
-  Back up your collection before migrating. [Export the collection using the **Share**](/get-started/import-export-data/export-collections) option in the context menu of the collection to get a copy of the original `.bru` files.
+  Back up your collection before migrating. [Export the collection using the **Share**](/get-started/import-export-data/export-collections) option in the context menu of the collection to get a copy of the original `.bru` (deprecated) files.
 </Warning>
 
 ## How to migrate
 
-1. Open your `.bru` collection in Bruno.
+1. Open your `.bru` (deprecated) collection in Bruno.
 2. Click **Migrate to YML** button available in the top-right navigation bar or in the bottom of the collection **Overview** tab.
 
 ![Migrate to YML option](/images/screenshots/v4/bru-yaml-migration/1-migrate-yml-option.webp)
@@ -30,7 +30,7 @@ Starting with Bruno v3.1.0, new and imported collections use [OpenCollection YAM
 ## Before and after
 
 <CodeGroup>
-```bru Before (.bru)
+```bru Before (.bru, deprecated)
 meta {
   name: github-user
   type: http
@@ -71,8 +71,8 @@ settings:
 ## After migration
 
 - Your requests are now saved as `.yml` files with `opencollection.yml` at the collection root
-- Any `bru.runRequest()` calls in your scripts that referenced a `.bru` path (for example, `bru.runRequest("folder/req.bru")`) are rewritten during migration to drop the `.bru` extension (`bru.runRequest("folder/req")`). Extensionless paths, comments, strings, and unrelated code are left unchanged.
-- The original `.bru` files are removed after migration, so keep your backup until you confirm everything works
+- Any `bru.runRequest()` calls in your scripts that referenced a `.bru` (deprecated) path (for example, `bru.runRequest("folder/req.bru")`) are rewritten during migration to drop the `.bru` (deprecated) extension (`bru.runRequest("folder/req")`). Extensionless paths, comments, strings, and unrelated code are left unchanged.
+- The original `.bru` (deprecated) files are removed after migration, so keep your backup until you confirm everything works
 
 ## Related
 

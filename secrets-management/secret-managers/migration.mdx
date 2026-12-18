@@ -10,7 +10,7 @@ Bruno v4 changes where secret manager configuration lives. This guide explains w
 
 | | Before v4 | v4+ |
 |---|---|---|
-| **Config location** | `secrets.json` at the collection root | `externalSecrets` block inside environment files (`.bru` / `environment.yml`) |
+| **Config location** | `secrets.json` at the collection root | `externalSecrets` block inside environment files (`.bru` (deprecated) / `environment.yml`) |
 | **Configured from** | Collection Settings → Secrets tab | Environment UI → External Secrets |
 | **Variable syntax** | `{{$secrets.name.keyname}}` | `{{name.keyname}}` (**recommended**) |
 | **Legacy syntax** | — | `{{$secrets.name.keyname}}` still resolves, shown with a deprecation underline |
@@ -140,7 +140,7 @@ Both work in v4. The old syntax is shown with a deprecation underline in the edi
     **From v4.2.0:** Bruno provides a one-click in-app migration tool that automatically rewrites all `{{$secrets.*}}` references across your collection to the new syntax. You do not need to do this manually if you can wait for v4.2.0.
   </Step>
   <Step title="Commit the updated environment file">
-    The migrated `externalSecrets` block is now in your environment `.yml` or `.bru` file. Commit it to version control so the CLI and other team members can use it.
+    The migrated `externalSecrets` block is now in your environment `.yml` or `.bru` (deprecated) file. Commit it to version control so the CLI and other team members can use it.
   </Step>
   <Step title="Remove secrets.json (optional)">
     Once you have verified the migration, delete `secrets.json` from the collection root. Bruno no longer reads it in v4.

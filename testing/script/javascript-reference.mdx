@@ -1672,7 +1672,7 @@ See [JavaScript Sandbox](/get-started/configure/javascript-sandbox#detecting-san
 
 Executes another request in the collection by its path and returns its response. Useful for chaining dependent requests inside a single script without relying on collection runner order.
 
-The argument is the request's path relative to the collection root, without the `.bru` or `.yml` extension. For a request at the top of the collection, pass just the request name (for example, `"Login"`). For a request inside a folder, include the folder path using forward slashes (for example, `"Auth/Login"`).
+The argument is the request's path relative to the collection root, without the `.bru` (deprecated) or `.yml` extension. For a request at the top of the collection, pass just the request name (for example, `"Login"`). For a request inside a folder, include the folder path using forward slashes (for example, `"Auth/Login"`).
 
 If Bruno cannot find a request at that path, the promise rejects with `bru.runRequest: invalid request path - <resolved path>`. Wrap the call in `try/catch` to handle a mistyped name.
 

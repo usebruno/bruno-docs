@@ -14,7 +14,7 @@ This page walks through the common ways to run a collection: whole collections, 
 bru run [files or folders...] [options]
 ```
 
-Run the command from the collection root, the folder that contains `opencollection.yml` or `bruno.json`. File and folder paths are relative to that folder. To print the options for your installed version, run `bru run -h`.
+Run the command from the collection root, the folder that contains `opencollection.yml` or `bruno.json` (deprecated). File and folder paths are relative to that folder. To print the options for your installed version, run `bru run -h`.
 
 <Warning>
   **v3.0.0 Breaking Change** Starting from Bruno CLI v3.0.0, the default runtime
@@ -51,16 +51,16 @@ You can pass any mix of request files and folders. Bruno CLI runs them in the or
 
 ```bash copy
 # Run a single file
-bru run request.bru
+bru run request.yml
 
 # Run multiple files
-bru run request1.bru request2.bru
+bru run request1.yml request2.yml
 
 # Run multiple folders
 bru run <folder-1-name> <folder-2-name>
 
 # Mix of files and folders
-bru run <folder-1-name> request1.bru <folder-2-name> request2.bru
+bru run <folder-1-name> request1.yml <folder-2-name> request2.yml
 ```
 
 Add `-r` to run a folder recursively, including every nested folder inside it.
@@ -111,29 +111,28 @@ This will execute the collection twice. This is useful for load testing or when 
 
 ## Running a Collection with Environments
 
-You can run a collection using environment variables from either a `.bru` file or a `.json` file. This allows you to attach environments via the CLI from anywhere in the filesystem.
+You can run a collection using environment variables from a `.yml`, `.bru` (deprecated), or `.json` file. This allows you to attach environments via the CLI from anywhere in the filesystem. Prefer `.yml` environment files; `.bru` is deprecated and support ends in January 2028.
 
 ### Using Environment Files
 
 To run a collection with an environment file, use the `--env-file` option:
 
 ```bash copy
-bru run --env-file /path/to/environment.bru
+bru run --env-file /path/to/environment.yml
 ```
 
 You can specify either a relative or absolute path to the environment file:
 
 ```bash copy
 # Using relative path
-bru run --env-file ./environments/local.bru
+bru run --env-file ./environments/local.yml
 
 # Using absolute path
-bru run --env-file /Users/username/projects/api-testing/environments/prod.bru
+bru run --env-file /Users/username/projects/api-testing/environments/prod.yml
 ```
 
 <Info>
-  The environment file should be in Bruno's `.bru` format. Make sure the file
-  contains valid environment variables and their values.
+  Use OpenCollection YAML (`.yml`) environment files. Legacy `.bru` (deprecated) environments are deprecated; support ends in January 2028. JSON environment files are also supported for global environments created in the Bruno app.
 </Info>
 
 ### Using JSON Environment Files

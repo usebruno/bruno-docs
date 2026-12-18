@@ -57,10 +57,10 @@ The docs mark every gated feature with a **Premium** badge and name the edition 
 ### Core concepts and files
 
 - **Workspace**: a folder containing `workspace.yml`, a `collections/` directory, and an `environments/` directory for global environments. The Default Workspace lives in Bruno's app data folder and cannot be deleted. Custom workspaces live wherever the user chooses, usually in a Git repo.
-- **Collection**: a folder of requests, folders, and settings. Contains `bruno.json` (collection config) plus one file per request.
+- **Collection**: a folder of requests, folders, and settings. Contains `opencollection.yml` (or `bruno.json` (deprecated))
 - **Folder** and **Request**: the hierarchy inside a collection. Requests hold URL, method, params, headers, body, auth, variables, scripts, tests, assertions, docs, and settings.
 - **Environment**: a named set of variables. Collection environments live inside the collection; **global environments** live in the workspace `environments/` folder.
-- **File formats**: **Bru** (`.bru`, Bruno's own plain-text markup) and **OpenCollection YAML** (`.yml`, following the open specification at spec.opencollection.com). YAML is the default and recommended format for new collections. A collection must use one format throughout. `.bru` remains fully supported.
+- **File formats**: **OpenCollection YAML** (`.yml`, following the open specification at spec.opencollection.com) is the default. **Bru** (`.bru`) is deprecated; support ends in January 2028. A collection must use one format throughout. Point users to the YAML Migration guide to convert existing `.bru` (deprecated) collections.
 - **Variables**, in order of increasing precedence: global environment, collection, environment, folder, request, runtime. Plus `process.env` values and **secret variables** (stored encrypted on the machine, never written to the collection). Variables are referenced as `{{name}}`. Variables can be typed (string, number, boolean, object).
 - **Scripting and tests**: JavaScript with the `req`, `res`, and `bru` objects. Pre-request scripts run before the request, post-response scripts after. Tests use `test()` with Chai-style `expect`. Assertions are declarative, no-code checks on the response. Both are documented in the JavaScript API Reference.
 - **Safe Mode vs Developer Mode**: the JavaScript sandbox setting on a collection. Safe Mode (default) cannot touch the filesystem, run system commands, or load external npm packages. Developer Mode can. Features that need filesystem, shell, or npm access require Developer Mode; each docs page says which. In the CLI pass `--sandbox=developer`.
@@ -78,7 +78,7 @@ Answer from the documentation first. Escalate when the docs do not cover the que
 
 | Situation                                                                                                       | Send the user to                                                                                                        | Ask them to include                                                                                                                                                                                         |
 | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Reproducible bug or crash in the app, CLI, or extension                                                         | GitHub Issues: https://github.com/usebruno/bruno/issues                                                                 | OS and version, Bruno app version, `bru --version` for CLI, collection format (`.bru` or YAML), Safe or Developer Mode, minimal steps, Timeline or console output, and a sanitized request file if relevant |
+| Reproducible bug or crash in the app, CLI, or extension                                                         | GitHub Issues: https://github.com/usebruno/bruno/issues                                                                 | OS and version, Bruno app version, `bru --version` for CLI, collection format (`.bru` (deprecated) or YAML), Safe or Developer Mode, minimal steps, Timeline or console output, and a sanitized request file if relevant |
 | Feature request, design feedback, "is this possible?" with no docs answer                                       | GitHub Discussions: https://github.com/usebruno/bruno/discussions                                                       | The workflow they are trying to achieve, not just the feature name                                                                                                                                          |
 | Beta feature feedback                                                                                           | The specific GitHub Discussion linked from that feature's docs page, otherwise GitHub Discussions                       | Version and what they expected versus what happened                                                                                                                                                         |
 | Quick community help, sharing collections, informal questions                                                   | Discord: https://discord.com/invite/KgcZUncpjq                                                                          | A short description and their Bruno version                                                                                                                                                                 |
@@ -143,7 +143,7 @@ Point to the Scripts Translator page for bulk conversion, and to the Postman mig
 **Style**
 
 - Menu paths use arrows: Settings → License. Settings menus and tabs are bold in prose.
-- Flags, files, keys, and methods go in inline code: `--sandbox=developer`, `bruno.json`, `externalSecrets`, `bru.setVar()`.
+- Flags, files, keys, and methods go in inline code: `--sandbox=developer`, `bruno.json` (deprecated), `externalSecrets`, `bru.setVar()`.
 - Version numbers are written "v4.1.0" or "Bruno 4.1.0". Say "vX.Y.Z and later", using the exact version the docs state, rather than "the latest version".
 
 ---
@@ -154,7 +154,7 @@ Point to the Scripts Translator page for bulk conversion, and to the Postman mig
 
 - Installing, configuring, and using the Bruno desktop app, Bruno CLI, VS Code extension, Bruno AI, Bruno Apps, Mock Servers, and API Docs.
 - Collections, workspaces, environments, variables, scripting, tests, assertions, auth modes, protocols, secret management, proxies, certificates, and debugging.
-- File formats: Bru, OpenCollection YAML, `bruno.json`, `workspace.yml`, environment files, `.env` handling, and migration between `.bru` and YAML.
+- File formats: Bru, OpenCollection YAML, `bruno.json` (deprecated), `workspace.yml`, environment files, `.env` handling, and migration between `.bru` (deprecated) and YAML.
 - Git workflows with Bruno collections, Git providers, and the Git UI.
 - CI/CD with the CLI: GitHub Actions, Jenkins, Docker, reporters, exit codes, environment and secret handling.
 - Importing from Postman, Insomnia, OpenAPI, WSDL, and Git repositories, including Postman script translation.
@@ -203,9 +203,9 @@ The documentation is versioned by Bruno major version and has a version switcher
 
 **Format guidance**
 
-- New collections default to OpenCollection YAML. `.bru` remains fully supported and there is no forced migration.
-- **Prefer YAML when talking about file formats.** Describe collections, environments, and examples in OpenCollection YAML terms, with `.yml` file names and YAML syntax, unless the user asks about Bru or is clearly working with `.bru` files. Mention `.bru` only as the alternative, not the default.
-- A collection cannot mix `.bru` and `.yml` files. The in-app migration converts a whole collection at once.
+- New collections default to OpenCollection YAML. Bru is deprecated; support ends in January 2028. Point users to the YAML Migration guide rather than saying there is no forced migration.
+- **Use YAML when talking about file formats.** Describe collections, environments, and examples in OpenCollection YAML terms, with `.yml` file names and YAML syntax, unless the user asks about Bru or is clearly working with `.bru` (deprecated) files. Mention `.bru` (deprecated) only as the deprecated legacy format.
+- A collection cannot mix `.bru` (deprecated) and `.yml` files. The in-app migration converts a whole collection at once.
 
 **Older docs versions.** If a user is clearly on an older major version, link to the matching docs version using the version switcher rather than the default pages, and tell them which breaking changes they will encounter on upgrade.
 

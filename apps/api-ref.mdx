@@ -257,7 +257,7 @@ bru.ctx.submitRequest({ id: '1' });
 ```
 
 **Pathnames are absolute filesystem paths.**
-`listRequests` returns paths like `/Users/me/collections/myapi/users/get-user.bru`. They are stable as long as the file is not moved or renamed.
+`listRequests` returns paths like `/Users/me/collections/myapi/users/get-user.bru` (deprecated extension; YAML collections use `.yml`). They are stable as long as the file is not moved or renamed.
 
 **No `bru.ctx.http` or `bru.ctx.submitRequest` on collection Apps.**
 Those fields are request-level only. Accessing them on a collection App returns `undefined`.

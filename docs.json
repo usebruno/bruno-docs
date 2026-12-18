@@ -537,6 +537,7 @@
               },
               {
                 "group": "Bru Lang",
+                "tag": "Deprecated",
                 "pages": [
                   "bru-lang/overview",
                   "bru-lang/language",
@@ -964,6 +965,7 @@
               },
               {
                 "group": "Bru Lang",
+                "tag": "Deprecated",
                 "pages": [
                   "v3/bru-lang/overview",
                   "v3/bru-lang/language",
@@ -1367,6 +1369,7 @@
               },
               {
                 "group": "Bru Lang",
+                "tag": "Deprecated",
                 "pages": [
                   "v2/bru-lang/overview",
                   "v2/bru-lang/language",

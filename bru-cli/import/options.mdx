@@ -30,13 +30,13 @@ The other commands document their options on their own pages: [bru run](/bru-cli
 | `-n`, `--collection-name [string]` | Name for the imported collection                                                                                                                                    |
 | `-e`, `--env [string]`             | **Postman only:** path to a Postman environment JSON export. Repeat the flag to import more than one environment                                                    |
 | `--preserve-scripts`               | **Postman only:** keep Postman scripts as written instead of translating `pm.*` to `bru.*`                                                                          |
-| `--collection-format [string]`     | **OpenAPI folder import only:** `bru` (classic `.bru` files) or `opencollection` ([OpenCollection YAML](/opencollection-yaml/overview)). Default: `opencollection`. |
+| `--collection-format [string]`     | **OpenAPI folder import only:** `opencollection` ([OpenCollection YAML](/opencollection-yaml/overview), default) or `bru` (deprecated) files, (**deprecated**; support ends January 2028). |
 | `--insecure`                       | Skip TLS verification when `--source` is an `https://` URL                                                                                                          |
 | `-g`, `--group-by [string]`        | OpenAPI only: group requests by `tags` or `path` (default: `tags`)                                                                                                  |
 | `--request-name-source [string]`   | OpenAPI only: how requests are named: `summary` (default), `operationId`, `description`, or `path`                                                                  |
 | `--auth-placement [string]`        | OpenAPI only: where to place auth: `request` (default) or `collection`                                                                                              |
 
-Use `--output` to write a collection to a directory, or `--output-file` to write a single collection JSON export (OpenAPI). Postman imports always write [OpenCollection YAML](/opencollection-yaml/overview). For OpenAPI directory imports, `--collection-format` chooses between OpenCollection YAML (the default) and classic `.bru` files.
+Use `--output` to write a collection to a directory, or `--output-file` to write a single collection JSON export (OpenAPI). Postman imports always write [OpenCollection YAML](/opencollection-yaml/overview). For OpenAPI directory imports, `--collection-format` chooses between OpenCollection YAML (the default) and `.bru` files (`bru` is deprecated; support ends January 2028).
 
 <Info>
   `bru import postman` requires **Bruno CLI 4.4.0** or higher.

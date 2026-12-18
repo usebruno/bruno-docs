@@ -8,7 +8,7 @@ Once you've [configured an AI agent](./overview) with Bruno, you can use it to a
 ## Common Use Cases
 
 - **Generate Bruno collections** – Create API collections from your backend source code with requests, tests, and documentation.
-- **Write scripts and tests** – Use the agent to write pre-request scripts, test scripts, and assertions. Reference Bruno's [JavaScript API Reference](/testing/script/javascript-reference) and [Bru Lang](/bru-lang/overview) in your instructions so the agent produces valid Bruno files.
+- **Write scripts and tests** – Use the agent to write pre-request scripts, test scripts, and assertions. Reference Bruno's [JavaScript API Reference](/testing/script/javascript-reference) and [OpenCollection YAML](/opencollection-yaml/overview) in your instructions so the agent produces valid Bruno files.
 - **Automate workflows** – Get help with CI/CD pipelines, environment setup, and collection organization.
 
 ## Example: Create a complete Bruno collection from your backend API
@@ -38,13 +38,13 @@ The agent will analyze your source code and generate a Bruno collection. Your pr
     </Tree.Folder>
     <Tree.Folder name="bruno-collection" defaultOpen>
       <Tree.Folder name="environments" defaultOpen>
-        <Tree.File name="local.bru" />
-        <Tree.File name="prod.bru" />
+        <Tree.File name="local.yml" />
+        <Tree.File name="prod.yml" />
       </Tree.Folder>
-      <Tree.File name="auth-api.bru" />
-      <Tree.File name="product.bru" />
-      <Tree.File name="user.bru" />
-      <Tree.File name="bruno.json" />
+      <Tree.File name="auth-api.yml" />
+      <Tree.File name="product.yml" />
+      <Tree.File name="user.yml" />
+      <Tree.File name="opencollection.yml" />
     </Tree.Folder>
     <Tree.File name="package.json" />
     <Tree.File name=".gitignore" />
@@ -83,13 +83,13 @@ The agent can generate a workflow file (e.g. GitHub Actions) in your project:
     </Tree.Folder>
     <Tree.Folder name="bruno-collection">
       <Tree.Folder name="environments">
-        <Tree.File name="local.bru" />
-        <Tree.File name="prod.bru" />
+        <Tree.File name="local.yml" />
+        <Tree.File name="prod.yml" />
       </Tree.Folder>
-      <Tree.File name="auth-api.bru" />
-      <Tree.File name="product.bru" />
-      <Tree.File name="user.bru" />
-      <Tree.File name="bruno.json" />
+      <Tree.File name="auth-api.yml" />
+      <Tree.File name="product.yml" />
+      <Tree.File name="user.yml" />
+      <Tree.File name="opencollection.yml" />
     </Tree.Folder>
     <Tree.File name="package.json" />
     <Tree.File name=".gitignore" />

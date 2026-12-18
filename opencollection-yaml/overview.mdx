@@ -4,10 +4,10 @@ sidebarTitle: "Overview"
 ---
 
 
-Starting with Bruno 3.0.0, you can save your API request data using YAML (`.yml`) files as an alternative to the `.bru` format. This YAML format follows the [OpenCollection specification](https://spec.opencollection.com/), an **open specification created by Bruno** for defining executable API collections.
+OpenCollection YAML is the default format for Bruno collections. Request data is saved as YAML (`.yml`) files, with `opencollection.yml` as the collection root. This format follows the [OpenCollection specification](https://spec.opencollection.com/), an **open specification created by Bruno** for defining executable API collections. The legacy Bru / `.bru` (deprecated) format remains supported through January 2028.
 
 <Info>
-  Bru to YAML migration is now available. See the [YAML Migration](/bru-lang/yaml-migration) guide to convert existing `.bru` collections to OpenCollection YAML.
+  Bru to YAML migration is now available. See the [YAML Migration](/bru-lang/yaml-migration) guide to convert existing `.bru` (deprecated) collections to OpenCollection YAML.
 </Info>
 
 ## Why OpenCollection YAML?
@@ -88,7 +88,7 @@ settings:
   encodeUrl: true
 ```
 
-Compare this to the equivalent `.bru` file:
+Compare this to the equivalent `.bru` (deprecated) file:
 
 ```bru
 meta {
@@ -119,7 +119,7 @@ tests {
 
 ## File Storage
 
-When using YAML format, your collections will be stored with `.yml` file extensions instead of `.bru`. The folder structure uses `opencollection.yml` as the collection root file:
+When using YAML format, your collections will be stored with `.yml` file extensions instead of `.bru` (deprecated). The folder structure uses `opencollection.yml` as the collection root file:
 
 ```
 my-collection/
@@ -135,11 +135,11 @@ my-collection/
     └── create-order.yml
 ```
 
-Compare this to the `.bru` format structure which uses `bruno.json`:
+Compare this to the `.bru` (deprecated) format structure which uses `bruno.json` (deprecated):
 
 ```
 my-collection/
-├── bruno.json           # Collection configuration (Bru format)
+├── bruno.json (deprecated)           # Collection configuration
 ├── collection.bru       # Collection-level settings
 ├── environments/
 │   └── development.bru
@@ -154,7 +154,7 @@ my-collection/
 
 ## Cross-collection drag and drop
 
-When you drag a request from one collection to another that uses a different format (for example, `.bru` to `.yml` or vice versa), Bruno automatically converts the request file to the target collection's format. This lets you move individual requests between format types without any manual conversion.
+When you drag a request from one collection to another that uses a different format (for example, `.bru` (deprecated) to `.yml` or vice versa), Bruno automatically converts the request file to the target collection's format. This lets you move individual requests between format types without any manual conversion.
 
 <Note>
   Moving folders between collections with different formats is not supported. Only individual requests are converted automatically during cross-collection moves.
@@ -162,7 +162,7 @@ When you drag a request from one collection to another that uses a different for
 
 ## Migration
 
-Bruno supports both `.bru` and `.yml` formats, so you can migrate your collections gradually. Both formats can coexist within the same collection during the transition period.
+Bruno supports both `.bru` (deprecated) and `.yml` formats during the transition, but a single collection cannot mix them. All requests in a collection must use the same format. The `.bru` format is deprecated; support ends in January 2028. Migrate a whole collection at once with the [YAML Migration](/bru-lang/yaml-migration) guide.
 
 
 ## Resources
