@@ -1,0 +1,108 @@
+---
+title: "Using the plugin"
+sidebarTitle: "Using the Plugin"
+description: "Step-by-step guide to the Bruno dashboard, Add Collection wizard, Bruno entity pages, API cards, and editing runtime collections."
+---
+
+This guide walks through day-to-day use of the Bruno Backstage plugin after it is installed. Follow along on the public demo at [backstage.usebruno.com](https://backstage.usebruno.com), or in your own Backstage app.
+
+<Note>
+  Need to install the packages first? See [Installation](./installation). For `catalog-info.yaml` and `app-config.yaml` registration paths, see [Add a collection](./add-a-collection).
+</Note>
+
+## 1. Open the Bruno dashboard
+
+In the sidebar, open **Bruno**. The dashboard lists every `kind: Bruno` collection in the catalog, with name, owner, type, version, and description.
+
+![Bruno dashboard listing registered collections](/images/screenshots/v4/backstage/2-bruno-dashboard.webp)
+
+From here you can:
+
+- Search and filter collections
+- Open a collection entity by clicking its name
+- Start the wizard with **Add Bruno Collection**
+
+On the demo, try [backstage.usebruno.com/bruno](https://backstage.usebruno.com/bruno?filters%5Bkind%5D=bruno&filters%5Buser%5D=all).
+
+## 2. Register a collection with the Add Collection wizard
+
+Use the wizard when you already have a Bruno collection in Git and want to register it in Backstage.
+
+1. On the Bruno dashboard, click **Add Bruno Collection** (or go to `/bruno/add`).
+2. Paste the **folder URL** of the collection (the folder that holds `opencollection.yml` or `bruno.json`).
+3. Click **Analyze**. Backstage reads the folder and shows format, name, and manifest details.
+4. On **Describe the Bruno Entity**, set the entity name, display title, **Owner**, and optionally **Part of** (link one or more API entities).
+5. Choose how to register:
+   - **Create Pull Request** (default) — generates a `catalog-info.yaml` and opens a PR with your SCM token
+   - **Add directly to catalog** — available only when `bruno.allowRuntimeWrites: true` and you have `bruno.collection.create`
+6. Review and finish. You get a link to the PR or the new Bruno entity.
+
+![Add Bruno Collection wizard — enter collection URL](/images/screenshots/v4/backstage/3-add-collection-wizard.webp)
+
+<Tip>
+  Prefer a public GitHub collection URL while trying the demo. For production catalogs, the pull-request path keeps registration reviewed in Git. See [Add a collection](./add-a-collection) for conflict rules and host URL formats.
+</Tip>
+
+## 3. Explore a Bruno entity
+
+Open any collection from the dashboard (for example, [Spotify Web API](https://backstage.usebruno.com/catalog/default/bruno/spotify-web-api-collection) on the demo).
+
+### Overview
+
+The Overview tab shows:
+
+- **About** — owner, kind (`Bruno`), type (`collection`), and source link
+- **Bruno card** — collection summary and **Open in Bruno** to hand the repo to Bruno Desktop in one click
+- **Associated APIs** — API entities linked with `spec.partOf`
+
+![Bruno entity Overview with About card and Open in Bruno](/images/screenshots/v4/backstage/4-bruno-entity-overview.webp)
+
+### Collection tab
+
+Open the **Collection** tab to preview the Bruno collection inside Backstage: folders, requests, and examples without leaving the portal.
+
+![Bruno entity Collection tab](/images/screenshots/v4/backstage/5-bruno-collection-tab.webp)
+
+<Note>
+  In Beta, the Collection tab is read-only. To send or edit requests, use **Open in Bruno**.
+</Note>
+
+## 4. Bruno Collections card on an API page
+
+When a Bruno entity lists an API under `spec.partOf`, that API's Overview shows a **Bruno Collections** card. Each row links to the Bruno entity and offers:
+
+- **Open in Bruno** — open the collection in Bruno Desktop
+- **View Bruno Collection** — jump to the Bruno entity (and its Collection tab)
+
+Example on the demo: [Spotify Catalog API](https://backstage.usebruno.com/catalog/default/api/spotify-catalog).
+
+![Bruno Collections card on an API entity Overview](/images/screenshots/v4/backstage/6-api-page-bruno-collections.webp)
+
+API entities also get a **Collection** tab for the same in-portal preview when a linked Bruno collection is available.
+
+## 5. Edit or delete a runtime Bruno entity
+
+Collections added with **Add directly to catalog** (runtime / UI-added) can be changed from the entity page. Descriptor and `app-config.yaml` collections are edited in their source file instead.
+
+Requirements:
+
+- `bruno.allowRuntimeWrites: true`
+- Permission `bruno.collection.update` (edit) or `bruno.collection.delete` (delete)
+
+Steps:
+
+1. Open the UI-added Bruno entity.
+2. Open the **⋮** (More actions) menu.
+3. Choose **Edit Entity** to update fields such as title, owner, or linked APIs, then save.
+4. Choose **Delete entity** to remove it from this Backstage instance. Confirm when prompted.
+
+<Warning>
+  Edit and Delete in the UI apply only to runtime (UI-added) collections. Git-registered collections stay managed through their `catalog-info.yaml` or `app-config.yaml` entry.
+</Warning>
+
+## What's next
+
+- [Add a collection](./add-a-collection) — `catalog-info.yaml`, `app-config.yaml`, and wizard details
+- [Configuration](./configuration) — `allowRuntimeWrites`, permissions, and frontend extensions
+- [Installation](./installation) — install frontend and backend packages
+- Public demo: [backstage.usebruno.com](https://backstage.usebruno.com)
