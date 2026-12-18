@@ -265,7 +265,22 @@ integrations:
 
 Public GitHub repos work without a token, but are rate limited to 60 requests per hour. Private repos, GitLab, and Bitbucket Cloud always need an `integrations` entry.
 
-A GitHub fine-grained token needs read access to **Contents**, **Metadata**, and **Commit statuses**.
+#### GitHub permissions for reading collections
+
+Backstage reads Bruno collections with the token in `integrations.github` in `app-config.yaml`. Public repos work with any token. Private repos need these permissions:
+
+| Token type | Required |
+| --- | --- |
+| Classic personal access token | `repo` scope |
+| Fine-grained personal access token, or GitHub App | Repository permissions: **Contents: Read-only**, **Metadata: Read-only**, **Commit statuses: Read-only** |
+
+**Commit statuses** is easy to miss. Backstage's GitHub reader calls `GET /repos/{owner}/{repo}/commits/{ref}/status` to get the latest commit before downloading the collection ([`GithubUrlReader.getRepoDetails`](https://github.com/backstage/backstage/blob/542c4a91c0a0568a8c0c4df3f987a1a0b8771191/packages/backend-defaults/src/entrypoints/urlReader/lib/GithubUrlReader.ts#L334-L361)). Backstage's own docs list it for GitHub Apps under [App permissions → Reading software components](https://backstage.io/docs/integrations/github/github-apps/).
+
+Without **Commit statuses**, a private collection:
+
+- can still be added: the Add collection check finds `opencollection.yml`, because reading one file only needs Contents
+- shows no API docs: "No API documentation has been generated for this collection yet."
+- logs `could not read …: Request failed for …/commits/main/status?per_page=0, 403 Forbidden`
 
 See [Configuration](./configuration) for supported Git hosts, URL formats, and access requirements.
 
@@ -278,6 +293,10 @@ The **Add Bruno Collection** wizard can open a GitHub pull request with the gene
 3. Ensure the user can create branches and pull requests in the target repo.
 
 Users can sign in to Backstage with any provider; they only authorize GitHub when they submit a pull request. Without this setup, PR creation fails and only **Download** works.
+
+<Note>
+  If your org signs in with a GitHub OAuth app, turn off **expiring user tokens** in the GitHub OAuth app settings. With expiring tokens enabled, PR creation fails. With them turned off, the consent popup appears and PR creation works.
+</Note>
 
 ## 4. Start and verify
 

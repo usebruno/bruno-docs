@@ -552,7 +552,7 @@
                 "tag": "Beta",
                 "pages": [
                   "integrations/backstage/overview",
-                  "integrations/backstage/integration",
+                  "integrations/backstage/installation",
                   "integrations/backstage/using-the-plugin",
                   "integrations/backstage/add-a-collection",
                   "integrations/backstage/configuration"

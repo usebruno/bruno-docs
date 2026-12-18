@@ -103,6 +103,10 @@ Open **Bruno** in the sidebar → **Add Bruno Collection** (`/bruno/add`).
 
 PRs are opened from the browser with the user's own SCM token (`scmAuthApi`). The token is never sent to the plugin backend.
 
+<Note>
+  If your org signs in with a GitHub OAuth app, turn off **expiring user tokens** in the GitHub OAuth app settings. Otherwise PR creation fails. With expiring tokens turned off, the consent popup appears and PR creation works. See [Installation](./installation#optional-github-pull-request-creation).
+</Note>
+
 ### Conflict rules
 
 - Names are unique per Backstage instance.

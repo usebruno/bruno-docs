@@ -79,6 +79,29 @@ URL formats:
 
 Branch names containing `/` are not supported in Beta.
 
+### GitHub permissions for reading collections
+
+Backstage reads Bruno collections with the token in `integrations.github` in `app-config.yaml`. Public repos work with any token. Private repos need these permissions:
+
+| Token type | Required |
+| --- | --- |
+| Classic personal access token | `repo` scope |
+| Fine-grained personal access token, or GitHub App | Repository permissions: **Contents: Read-only**, **Metadata: Read-only**, **Commit statuses: Read-only** |
+
+**Commit statuses** is easy to miss. Backstage's GitHub reader calls `GET /repos/{owner}/{repo}/commits/{ref}/status` to get the latest commit before downloading the collection ([`GithubUrlReader.getRepoDetails`](https://github.com/backstage/backstage/blob/542c4a91c0a0568a8c0c4df3f987a1a0b8771191/packages/backend-defaults/src/entrypoints/urlReader/lib/GithubUrlReader.ts#L334-L361)). Backstage's own docs list it for GitHub Apps under [App permissions → Reading software components](https://backstage.io/docs/integrations/github/github-apps/).
+
+Without **Commit statuses**, a private collection:
+
+- can still be added: the Add collection check finds `opencollection.yml`, because reading one file only needs Contents
+- shows no API docs: "No API documentation has been generated for this collection yet."
+- logs `could not read …: Request failed for …/commits/main/status?per_page=0, 403 Forbidden`
+
+### GitHub OAuth and pull-request creation
+
+Pull requests from the wizard use the user's GitHub OAuth token. If your org signs in with a GitHub OAuth app, turn off **expiring user tokens** in the GitHub OAuth app settings. With expiring tokens enabled, PR creation fails. With them turned off, the consent popup appears and PR creation works.
+
+See [Installation](./installation#optional-github-pull-request-creation) for the full OAuth setup.
+
 ## Frontend extensions (new frontend system)
 
 All are on by default. Turn one off under `app.extensions`, for example `- entity-card:bruno/collections: false`.
@@ -154,7 +177,7 @@ Future permission: `bruno.playground.use` (basic) for the playground and backend
 ## Resources
 
 - [Overview](./overview) — why Bruno + Backstage
-- [Installation](./integration) — install steps
+- [Installation](./installation) — install steps
 - [Add a collection](./add-a-collection) — registration paths
 - Plugin repository: [usebruno/bruno-backstage-plugin](https://github.com/usebruno/bruno-backstage-plugin)
 - Community discussion: [Possible Bruno Backstage Plugin #2884](https://github.com/usebruno/bruno/discussions/2884)
