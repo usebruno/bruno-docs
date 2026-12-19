@@ -26,6 +26,6 @@ gRPC requests are designed for interactive use in the Bruno app. Automated runs 
 
 - The Collection Runner skips gRPC requests during folder and collection runs.
 - Bruno CLI (`bru run`) does not execute gRPC requests.
-- `bru.runRequest()` only executes HTTP and GraphQL requests. Calling a gRPC request from a script resolves with `{ status: 'skipped' }`. See the [JavaScript reference](/testing/script/javascript-reference#brurunrequestrequestpathname).
+- `bru.runRequest()` only executes HTTP and GraphQL requests. Calling a gRPC request from a script resolves with `{ status: 'skipped' }`. See the [JavaScript reference](/testing/script/javascript-reference#bru-runrequest-requestpathname).
 
 To automate a workflow that depends on a gRPC call, trigger the gRPC request manually in the app, or expose the same operation over HTTP for automated runs.
