@@ -73,10 +73,11 @@ bru run collection/ --env Production --secrets-env-file ./secrets.env
 
 | Option                    | Details                                                                                                         |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `--http-version [string]` | HTTP version for requests: `http1`, `http2` (forced), or `auto` (negotiate HTTP/2 through ALPN, fall back to HTTP/1.1) |
-| `--http2`                 | Shorthand for `--http-version http2`                                                                            |
+| `--http-version [string]` | HTTP version for requests: `1.1`, `2` (forced), or `auto` (negotiate HTTP/2 through ALPN, fall back to HTTP/1.1) |
 
-When neither flag is set, the CLI uses the HTTP version set in the collection settings: the **GraphQL** setting for GraphQL requests and the **HTTP** setting for all other requests. When the collection setting is **Inherit**, the CLI uses HTTP/1.1. `--http2` takes precedence over `--http-version`.
+When `--http-version` is not set, the CLI uses the HTTP version set in the collection settings: the **GraphQL** setting for GraphQL requests and the **HTTP** setting for all other requests. When the collection setting is **Inherit**, the CLI uses HTTP/1.1.
+
+`auto` uses HTTP/2 only over HTTPS. For an `http://` server that speaks cleartext HTTP/2 (h2c), use `2`. Requests that use NTLM auth always use HTTP/1.1.
 
 ```bash
 bru run folder --http-version auto

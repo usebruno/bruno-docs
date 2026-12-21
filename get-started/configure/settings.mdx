@@ -26,13 +26,13 @@ Bruno store all your collections at `/users/your-username/documents/bruno` by de
 
 **HTTP Version** in the **Requests** group of the General tab controls which HTTP version Bruno uses to send requests:
 
-- **Auto**: Bruno negotiates HTTP/2 with the server through ALPN and falls back to HTTP/1.1 when the server does not support it.
+- **Auto**: For HTTPS URLs, Bruno negotiates HTTP/2 with the server through ALPN and falls back to HTTP/1.1 when the server does not support it.
 - **HTTP/1.1** (default): Bruno always sends requests over HTTP/1.1.
 - **HTTP/2**: Bruno always sends requests over HTTP/2, including cleartext HTTP/2 (h2c) for `http://` URLs.
 
 To override it for one collection, open the collection settings and go to the **Settings** tab. Under **Protocols**, select **HTTP** to set the version for HTTP requests, or **GraphQL** to set it for GraphQL requests. Each has its own **HTTP Version** field. Choose **Inherit** to use the app setting, or pick **Auto**, **HTTP/1.1** or **HTTP/2**, then click **Save**.
 
-The [Bruno CLI](/bru-cli/run/options#http-version-options) reads the collection settings too, and you can override them per run with `--http-version` or `--http2`.
+The [Bruno CLI](/bru-cli/run/options#http-version-options) reads the collection settings too, and you can override them per run with `--http-version`.
 
 ## Themes
 
@@ -114,8 +114,6 @@ The **Beta** tab lists opt-in features that are still under active development. 
 - **File cache:** Speed up how quickly your collections open by keeping a local cache on disk. Manage it from the [Cache](#cache) tab.
 - **Akamai EdgeGrid:** Sign requests with the Akamai EdgeGrid authentication scheme. See the [Akamai EdgeGrid auth](/auth/akamai-edgegrid) guide.
 - **HTTP/2:** Send requests over HTTP/2. Choose the HTTP version for the whole app or for a collection, as described in [HTTP version](#http-version). **Go to General settings** opens the General tab.
-- **Mock Server:** On by default. Run a local [mock server](/mock-servers/create-mock-server) using response examples defined in your collection.
-- **gRPC Scripting:** Write scripts for gRPC requests to inspect messages, metadata, and status across the call lifecycle. See the [gRPC scripting](/send-requests/grpc/scripting) guide.
 
 The list of available beta features changes as new capabilities are promoted or graduated to general availability. If the tab shows "No beta features are currently available", none are opt-in in your version.
 

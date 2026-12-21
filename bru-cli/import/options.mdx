@@ -28,7 +28,7 @@ The other commands document their options on their own pages: [bru run](/bru-cli
 | `-o`, `--output [string]`          | Output **directory** for a collection on disk (folder import)                                                                                                       |
 | `-f`, `--output-file [string]`     | Output **file** path for a single Bruno collection JSON export (OpenAPI)                                                                                            |
 | `-n`, `--collection-name [string]` | Name for the imported collection                                                                                                                                    |
-| `-e`, `--env [string]`             | **Postman only:** path to a Postman environment JSON export                                                                                                         |
+| `-e`, `--env [string]`             | **Postman only:** path to a Postman environment JSON export. Repeat the flag to import more than one environment                                                    |
 | `--preserve-scripts`               | **Postman only:** keep Postman scripts as written instead of translating `pm.*` to `bru.*`                                                                          |
 | `--collection-format [string]`     | **OpenAPI folder import only:** `bru` (classic `.bru` files) or `opencollection` ([OpenCollection YAML](/opencollection-yaml/overview)). Default: `opencollection`. |
 | `--insecure`                       | Skip TLS verification when `--source` is an `https://` URL                                                                                                          |
