@@ -289,6 +289,7 @@
                     "group": "Using GUI",
                     "pages": [
                       "git-integration/using-gui/intro",
+                      "git-integration/using-gui/video-walkthrough",
                       "git-integration/using-gui/provider",
                       "git-integration/using-gui/consumer"
                     ]
