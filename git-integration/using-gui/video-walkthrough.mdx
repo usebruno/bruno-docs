@@ -1,0 +1,97 @@
+---
+title: "Git UI Video Walkthrough"
+sidebarTitle: "Video Walkthrough"
+description: "Nine short videos that take a Bruno collection through a full Git workflow in the Git UI, from choosing where the repo lives to opening a pull request."
+---
+
+import { PremiumBadge } from "/snippets/premium-badge.jsx";
+
+This page walks through Bruno's Git UI end to end in nine short videos. Each video covers one step of the workflow and stands on its own, so you can watch them in order or jump straight to the step you need.
+
+<Info>
+  Every video on this page shows at least one feature that requires a [Pro or Ultimate](https://www.usebruno.com/pricing) license, marked <PremiumBadge noLink />. Initializing Git, text-based diffs, pulling, and cloning are available in the free version of Bruno.
+</Info>
+
+<Warning>
+  Git must be
+  [installed **<sup>↗</sup>**](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) on
+  your machine to use the Git UI.
+</Warning>
+
+## 1. Choose where your repo lives <PremiumBadge noLink />
+
+Before you initialize Git, decide whether one repository tracks the whole workspace or each collection gets its own. This video explains both options and when to pick each.
+
+<iframe src="https://www.youtube.com/embed/r7P4w93giVY" title="Workspace vs collection Git in Bruno" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Choosing a Git Strategy](/git-integration/git-strategies).
+
+## 2. Initialize Git and connect a repository <PremiumBadge noLink />
+
+Put a collection under version control from the Git icon, then create a GitHub repository from inside Bruno or add an existing remote from GitHub, GitLab, or Bitbucket. Initializing Git is free. Connecting to private repositories requires a paid license.
+
+<iframe src="https://www.youtube.com/embed/iGvXk-P5_S0" title="Initialize Git and connect a GitHub repo in Bruno" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Initializing Git](/git-integration/using-gui/provider#initializing-git) and [Connecting to Remote Repository](/git-integration/using-gui/provider#connecting-to-remote-repository).
+
+## 3. Review and commit changes <PremiumBadge noLink />
+
+See what changed in a request before you commit it. The text-based diff is free. The visual diff, which lays changes out the way the request looks in Bruno, and committing from the Git UI require a paid license.
+
+<iframe src="https://www.youtube.com/embed/wQomXhwC1mA" title="Review diffs and commit changes in Bruno's Git UI" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Viewing Diffs](/git-integration/using-gui/provider#viewing-diffs) and [Adding and Committing Changes](/git-integration/using-gui/provider#adding-and-committing-changes).
+
+## 4. Push changes <PremiumBadge noLink />
+
+A commit only exists on your machine until you push it. This video shows how to push to the default branch, and how to choose any branch on any remote with **Push to other branch**.
+
+<iframe src="https://www.youtube.com/embed/kNGNkSy8ZPA" title="Push changes to any branch in Bruno's Git UI" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Pushing Changes](/git-integration/using-gui/provider#pushing-changes).
+
+## 5. Create and switch branches <PremiumBadge noLink />
+
+Keep new work off `main`. Create a branch from the Git UI, switch between branches, and push the new branch to create it on the remote.
+
+<iframe src="https://www.youtube.com/embed/h2p_VBlVu9k" title="Create and switch Git branches in Bruno" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Branch Creation and Checkout](/git-integration/using-gui/provider#branch-creation-and-checkout).
+
+## 6. Stash changes <PremiumBadge noLink />
+
+When a teammate pushes to your branch while you have unfinished edits, stash your changes, pull theirs, then apply the stash to pick up where you left off.
+
+<iframe src="https://www.youtube.com/embed/WMAjWXs8dTE" title="Stash changes in Bruno's Git UI" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Stash Changes](/git-integration/using-gui/provider#stash-changes) and [Pulling Changes](/git-integration/using-gui/consumer#pulling-changes).
+
+## 7. Resolve merge conflicts <PremiumBadge noLink />
+
+When a pull overlaps with your own commits, Bruno opens a visual conflict editor. Choose the current version, the incoming version, or both, then commit to finish the merge.
+
+<iframe src="https://www.youtube.com/embed/ho5xF7K90Yw" title="Resolve Git merge conflicts in Bruno" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Merge Conflict Resolution](/git-integration/using-gui/provider#merge-conflict-resolution).
+
+## 8. Create a pull request <PremiumBadge noLink />
+
+Open a GitHub pull request from inside Bruno after you push your branch. Add a title and description, review the commits and files changed, and browse open and closed pull requests in the Git UI. This requires Bruno 4.2.0 or later and a GitHub remote.
+
+<iframe src="https://www.youtube.com/embed/IFZYe43lZ2U" title="Create a GitHub pull request from Bruno" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Create a Pull Request on GitHub](/git-integration/using-gui/provider#create-a-pull-request-on-github).
+
+## 9. View a request's Git history <PremiumBadge noLink />
+
+Every request in a Git-connected collection has its own history. Open the **History** tab to see each commit that touched the request, who made it, and when, then click a commit to see what changed.
+
+<iframe src="https://www.youtube.com/embed/pbot47JZnDI" title="View a request's Git history in Bruno" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+
+Read more in [Request Git History](/git-integration/using-gui/provider#request-git-history).
+
+## Next steps
+
+- [Provider Guide](/git-integration/using-gui/provider): step-by-step instructions for creating and pushing collections
+- [Consumer Guide](/git-integration/using-gui/consumer): cloning collections and pulling changes
+- [Choosing a Git Strategy](/git-integration/git-strategies): workspace-level, collection-level, and hybrid setups
