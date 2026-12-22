@@ -25,10 +25,11 @@ Bruno provides a complete API collection to help you get started quickly:
 [<img src="https://fetch.usebruno.com/button.svg" alt="Fetch in Bruno" style={{width: '130px', height: '30px'}} width="128" height="32" />](https://fetch.usebruno.com?url=https://github.com/bruno-collections/bruno-scim-api-collection.git)
 
 This collection includes:
-- **User management** endpoints (create, read, update, delete)
+- **User management** endpoints (create, read, update, deactivate)
+- **Administrator** examples that use the `roles` attribute (create, promote, update, remove)
 - **Service provider configuration** endpoints
 - **Pre-configured environments** for testing
-- **Example requests and responses** for all operations
+- **Example requests** for every operation, with saved example responses for creating users and administrators
 
 ## Authentication
 
@@ -38,7 +39,13 @@ All SCIM API requests require authentication using a bearer token:
 Authorization: Bearer YOUR_SCIM_API_TOKEN
 ```
 
-The bearer token is specific to your Bruno authentication domain and can be generated from the SCIM Provisioning settings in your license portal.
+The bearer token is specific to your Bruno subscription and can be generated from the SCIM Provisioning settings in your license portal.
+
+The endpoints on this page are relative to the SCIM base URL:
+
+```
+https://license.usebruno.com/scim/v2
+```
 
 ## Supported SCIM Operations
 
@@ -50,11 +57,23 @@ Bruno's SCIM implementation follows the SCIM 2.0 specification and supports the 
 |-----------|-------------|----------|-------------|
 | Create User | `POST` | `/Users` | Provision a new user with Bruno license |
 | Get User | `GET` | `/Users/{id}` | Retrieve user information by ID |
-| Update User | `PUT` | `/Users/{id}` | Update user attributes |
+| Update User | `PUT` | `/Users/{id}` | Replace the user's attributes (full update) |
 | Patch User | `PATCH` | `/Users/{id}` | Partial user updates |
-| Delete User | `DELETE` | `/Users/{id}` | Deprovision user and revoke license |
+| Delete User | `DELETE` | `/Users/{id}` | Deactivate the user and revoke their license. The record is kept as inactive |
 | List Users | `GET` | `/Users` | Retrieve all users with pagination |
 | Filter Users | `GET` | `/Users?filter=...` | Search users by attributes |
+
+There is no separate endpoint for administrators. Administrator access is set with the `roles` attribute on these same user operations. See [Managing administrators](#managing-administrators).
+
+### Discovery
+
+| Operation | HTTP Method | Endpoint | Description |
+|-----------|-------------|----------|-------------|
+| Service Provider Config | `GET` | `/ServiceProviderConfig` | Lists the SCIM features Bruno supports. No authentication required |
+
+<Info>
+The `/Schemas` and `/ResourceTypes` discovery endpoints are not available. If your identity tool requires them to discover attributes, configure the user attributes by hand or use the tool's option for servers without schema discovery.
+</Info>
 
 ## User Schema
 
@@ -62,15 +81,14 @@ Bruno supports the following SCIM user attributes:
 
 ### Required Fields
 - `userName` - User's email address (unique identifier)
-- `emails` - Array of email addresses (primary email required)
-- `active` - Boolean indicating if user should have access
+- `emails` - Array with at least one email address. Send the same address as `userName`
 
 ### Optional Fields
+- `active` - Boolean indicating if the user should have access. Defaults to `true`
 - `externalId` - External system identifier for the user
 - `name.givenName` - First name
 - `name.familyName` - Last name
-- `timezone` - User's timezone (IANA format, e.g., "America/Los_Angeles")
-- `roles` - Array of role values. Used to provision License Manager administrators; see [Provisioning administrators](./overview#provisioning-administrators)
+- `roles` - Role values, used to provision License Manager administrators. Accepted on create and update, but not returned in responses. See [Managing administrators](#managing-administrators)
 
 ## Example API Calls
 
@@ -94,10 +112,53 @@ Authorization: Bearer YOUR_TOKEN
     "value": "john.doe@company.com",
     "primary": true
   }],
-  "timezone": "America/New_York",
   "active": true
 }
 ```
+
+A license is issued, a seat is consumed, and the user receives an email with their license key. The response contains the new user's `id`, which you use in later requests for that user.
+
+### Update a User
+
+Use `PATCH` to change only the fields you send:
+
+```http
+PATCH /Users/{id}
+Authorization: Bearer YOUR_TOKEN
+
+{
+  "schemas": [
+    "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+  ],
+  "Operations": [{
+    "op": "replace",
+    "path": "displayName",
+    "value": "Jonathan Doe"
+  }]
+}
+```
+
+`PUT /Users/{id}` replaces the whole user, so include every field, even the ones that have not changed.
+
+### Deactivate a User
+
+```http
+PATCH /Users/{id}
+Authorization: Bearer YOUR_TOKEN
+
+{
+  "schemas": [
+    "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+  ],
+  "Operations": [{
+    "op": "replace",
+    "path": "active",
+    "value": false
+  }]
+}
+```
+
+The user's license is revoked and they are notified by email. `DELETE /Users/{id}` has the same effect: the user is deactivated, not erased. Creating a user with the same email again reactivates the existing record, including any license it held before.
 
 ### List Users
 
@@ -200,18 +261,124 @@ GET /Users?filter=userName eq "john.doe@company.com"
 
 URL-encode the filter value when sending it from code or the command line.
 
+## Managing administrators
+
+SCIM can provision **Bruno License Manager administrators** as well as licensed users. You do this with the `roles` attribute on the user. For what administrators can do and how Bruno decides between an administrator and a licensed user, see [Provisioning administrators](./overview#provisioning-administrators).
+
+### Before you start
+
+In the license portal, go to **Settings → SCIM Provisioning → Admin Role Mapping** and save the role value you want to treat as an administrator, for example `bruno-license-admin`. Matching is exact and case-sensitive. This mapping is separate from the role mapping under **Settings → SSO**.
+
+### Sending roles
+
+Send `roles` as an array of objects with a `value`:
+
+```json
+"roles": [{ "value": "bruno-license-admin" }]
+```
+
+A plain string (`"roles": "bruno-license-admin"`) or an array of strings is also accepted.
+
+### Create an administrator
+
+```http
+POST /Users
+Authorization: Bearer YOUR_TOKEN
+
+{
+  "schemas": [
+    "urn:ietf:params:scim:schemas:core:2.0:User"
+  ],
+  "userName": "jane.admin@company.com",
+  "name": {
+    "givenName": "Jane",
+    "familyName": "Admin"
+  },
+  "emails": [{
+    "value": "jane.admin@company.com",
+    "primary": true
+  }],
+  "active": true,
+  "roles": [{ "value": "bruno-license-admin" }]
+}
+```
+
+The person gets portal access and appears under **Settings → Admins**. No license is issued and no seat is consumed. If the value does not match your Admin Role Mapping, or the mapping is empty, the same request creates a licensed user instead.
+
+### Give an existing user administrator access
+
+```http
+PATCH /Users/{id}
+Authorization: Bearer YOUR_TOKEN
+
+{
+  "schemas": [
+    "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+  ],
+  "Operations": [{
+    "op": "replace",
+    "path": "roles",
+    "value": [{ "value": "bruno-license-admin" }]
+  }]
+}
+```
+
+The user gains portal access and keeps the license they already have. Use this order (create the user, then add the role) for anyone who needs both a Bruno license and administrator access.
+
+### Remove administrator access
+
+```http
+PATCH /Users/{id}
+Authorization: Bearer YOUR_TOKEN
+
+{
+  "schemas": [
+    "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+  ],
+  "Operations": [{
+    "op": "remove",
+    "path": "roles"
+  }]
+}
+```
+
+Portal access is removed. A user who also has a license stays active and keeps it.
+
+### Things to plan for
+
+- **`roles` is not returned.** Bruno reads `roles` on create and update, but responses from `GET`, `POST`, `PUT`, and `PATCH` do not include it. To see who is an administrator, check **Settings → Admins** in the license portal.
+- **Administrators without a license are not in List Users.** `GET /Users` returns licensed users only.
+- **`PATCH` only changes administrator access when it includes `roles`.** Other partial updates, such as a name change, leave it as it is.
+- **`PUT` replaces the whole user, including `roles`.** When an Admin Role Mapping is configured, a `PUT` without the admin role removes that user's administrator access. This currently applies to administrators added by hand in the portal as well. Include the role in every `PUT` for anyone who should stay an administrator.
+- **An empty Admin Role Mapping means SCIM does not change administrator access.**
+- **The subscription owner and the last remaining administrator are protected.** A request that would remove their administrator access returns `409 Conflict`.
+- **An administrator created without a license cannot be given one through SCIM.** Removing their role does not issue a license either. For someone who needs both, create them as a user first, then add the role.
+
 ## Error Handling
 
-The Bruno SCIM API returns standard HTTP status codes and SCIM-compliant error responses:
+The Bruno SCIM API returns standard HTTP status codes:
 
 - `200 OK` - Successful operation
 - `201 Created` - Resource created successfully
 - `204 No Content` - Successful operation with no response body
 - `400 Bad Request` - Invalid request format or missing required fields
 - `401 Unauthorized` - Invalid or missing authentication token
+- `403 Forbidden` - SCIM provisioning is not enabled for the subscription
 - `404 Not Found` - Resource not found
 - `409 Conflict` - Resource already exists or conflict with current state
 - `500 Internal Server Error` - Server error
+
+Most errors return a JSON body with a `message`, an `error`, and a `statusCode`:
+
+```json
+{
+  "message": "User with email john.doe@company.com already exists",
+  "error": "Conflict",
+  "statusCode": 409
+}
+```
+
+Invalid filters and invalid `PATCH` paths return the SCIM error format, with `scimType` and `detail`.
 
 ## Rate Limiting
 
@@ -229,7 +396,7 @@ The Bruno SCIM API implements rate limiting to ensure service stability:
 - **Minimal permissions**: Use dedicated service accounts with minimal required permissions
 
 ### Performance
-- **Batch operations**: Use PATCH operations for bulk updates when possible
+- **One request per user**: SCIM bulk operations are not supported, so send one request per user
 - **Pagination**: Implement proper pagination for large result sets
 - **Caching**: Cache user data to reduce API calls
 
@@ -244,7 +411,8 @@ The Bruno SCIM API implements rate limiting to ensure service stability:
 2. **Configure environment**: Set up your base URL and API token in the environment variables
 3. **Test connectivity**: Start with the Service Provider Config endpoint to verify your setup
 4. **Create test user**: Use the Create User endpoint to provision your first user
-5. **Explore operations**: Try different SCIM operations using the provided examples
+5. **Try the administrator requests**: If you provision administrators, set the `adminRole` variable and run the requests in the Admins folder
+6. **Explore operations**: Try different SCIM operations using the provided examples
 
 ## Next Steps
 
