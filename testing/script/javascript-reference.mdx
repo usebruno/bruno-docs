@@ -1339,20 +1339,34 @@ Overrides the default sequential execution order — after the current request f
 
 Use the request's **display name** exactly as it appears in Bruno (not a folder path).
 
+To poll a job, create two requests in order and give each its own post-response script. Calling `bru.setNextRequest()` twice in the same script replaces the first choice.
+
+**Start Job** sends `POST /jobs`. Expect `202` with a body like `{"id":"42","status":"pending"}`. Save the ID and reset the retry count.
+
 ```javascript
-// Branch to a polling request after kicking off an async job
-const status = res.getStatus();
-if (status === 202) {
-  bru.setNextRequest("Poll Job Status");
-} else if (status >= 400) {
-  bru.setNextRequest(null); // Stop the run on error
+const jobId = res.getBody()?.id;
+if (res.getStatus() !== 202 || typeof jobId !== "string" || !/^[\w-]+$/.test(jobId)) {
+  bru.setNextRequest(null);
+  throw new Error("Expected 202 with a job ID");
 }
 
-// Retry loop — re-run the same request up to 3 times
-const retries = bru.getVar("retries") || 0;
-if (res.getBody().status === "pending" && retries < 3) {
+bru.setVar("jobId", jobId);
+bru.setVar("retries", 0);
+bru.setNextRequest("Poll Job Status");
+```
+
+**Poll Job Status** sends `GET /jobs/{{jobId}}`. If the job is still pending, retry the GET up to three times, one second apart. A `200` response with `{"status":"completed"}` lets the collection continue.
+
+```javascript
+const status = res.getBody()?.status;
+const retries = Number(bru.getVar("retries"));
+if (res.getStatus() === 200 && status === "pending" && retries < 3) {
   bru.setVar("retries", retries + 1);
-  bru.setNextRequest("Check Job Status"); // Loop back
+  await bru.sleep(1000);
+  bru.setNextRequest("Poll Job Status");
+} else if (res.getStatus() !== 200 || status !== "completed") {
+  bru.setNextRequest(null);
+  throw new Error("Job did not complete");
 }
 ```
 
