@@ -26,6 +26,7 @@ The other commands document their options on their own pages: [bru import](/bru-
 | -------------- | ------------------------- |
 | `-h`, `--help` | Output usage information  |
 | `--version`    | Output the version number |
+| `--verbose`    | Allow verbose output for debugging purposes [boolean] |
 
 ### Setup options
 
@@ -79,6 +80,7 @@ bru run collection/ --env Production --secrets-env-file ./secrets.env
 | `--insecure`           | Allow insecure server connections                                                                  |
 | `--disable-cookies`    | Disable automatic saving and sending of cookies between requests [boolean] [default: false]        |
 | `--noproxy`            | Disable all proxy settings (both collection-defined and system proxies) [boolean] [default: false] |
+| `--cache-ssl-session`  | Enable SSL session caching to reuse TLS sessions across requests for faster handshakes [boolean] [default: false] |
 
 `--noproxy` bypasses every proxy for a single run, and `--client-cert-config` points to a JSON file describing per-domain client certificates. The CLI does not read certificates from the desktop app's Preferences, so mTLS in CI always goes through this flag. See [Proxy & mTLS](/bru-cli/proxyConfiguration) for the config file format and how CLI certificates are merged with the ones in `bruno.json` (deprecated).
 
