@@ -468,7 +468,6 @@
             "groups": [
               {
                 "group": "Mock Servers",
-                "tag": "Beta",
                 "pages": [
                   "mock-servers/overview",
                   {
