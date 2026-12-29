@@ -419,7 +419,7 @@ Bruno CLI fetches the spec, converts it, and writes the collection:
 ```
 Reading OpenAPI specification from https://petstore3.swagger.io/api/v3/openapi.json...
 Converting OpenAPI specification to Bruno format...
-Bruno collection created at ./petstore-api
+Bruno collection created at ./petstore-api/Petstore API
 ```
 
 ### Postman (Bruno CLI 4.4.0+)
@@ -432,10 +432,10 @@ bru import postman \
   -o ./collections/my-api
 ```
 
-Navigate into the new collection and run it:
+For the OpenAPI example above, the collection is created in a subfolder named `Petstore API` inside the output directory. Navigate into that collection folder and run it:
 
 ```bash
-cd petstore-api
+cd "petstore-api/Petstore API"
 bru run
 ```
 
